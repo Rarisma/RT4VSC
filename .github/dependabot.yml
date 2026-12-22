@@ -8,6 +8,9 @@ updates:
     ignore:
       # Must not be newer than engines.vscode.
       - dependency-name: '@types/vscode'
+      # Must match the Node in that VS Code (22).
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: nuget
     directory: /xaml-server
     schedule: { interval: monthly }

@@ -17,9 +17,11 @@ const files: Record<string, string> = {
   'paper.pdf': '',
 };
 const vault = new Vault(ROOT, () => Object.keys(files).map((f) => path.join(ROOT, f)));
+/** A file's name in `files`, which is written with `/` on every system. */
+const rel = (file: string) => path.relative(ROOT, file).split(path.sep).join('/');
 const host = {
   resolve: (link: string, from: string) => vault.resolve(link, from),
-  read: (file: string) => files[path.relative(ROOT, file)],
+  read: (file: string) => files[rel(file)],
 };
 const convert = (src: string, file = 'Home.md') => toPandocMarkdown(src, path.join(ROOT, file), host);
 const md = (src: string, file = 'Home.md') => convert(src, file).markdown;
@@ -48,7 +50,7 @@ test('image embeds: absolute path, width, width x height, resources', () => {
     out.markdown,
     '![](</vault/img/cat.png>){width=300px}\n\n![](</vault/img/my pic.jpg>){width=300px height=200px}\n\n![](</vault/img/cat.png>)',
   );
-  assert.deepEqual(out.resources, ['/vault/img/cat.png', '/vault/img/my pic.jpg']);
+  assert.deepEqual(out.resources, [path.join(ROOT, 'img/cat.png'), path.join(ROOT, 'img/my pic.jpg')]);
   assert.deepEqual(out.warnings, []);
 });
 
@@ -64,7 +66,7 @@ test('non-markdown, non-image embed becomes a mention with a warning', () => {
   const out = convert('![[paper.pdf]]');
   assert.equal(out.markdown, 'paper.pdf');
   assert.match(out.warnings[0], /paper\.pdf can't be embedded/);
-  assert.deepEqual(out.resources, ['/vault/paper.pdf']);
+  assert.deepEqual(out.resources, [path.join(ROOT, 'paper.pdf')]);
 });
 
 test('note embed is inlined without its front matter, converted recursively', () => {
@@ -167,5 +169,5 @@ test('standard markdown links and images are untouched; images are listed as res
   const src = '[a](https://x.org) [b](Projects/Alpha.md) ![c](img/cat.png) ![d](https://x.org/y.png)';
   const out = convert(src);
   assert.equal(out.markdown, src);
-  assert.deepEqual(out.resources, ['/vault/img/cat.png']);
+  assert.deepEqual(out.resources, [path.join(ROOT, 'img/cat.png')]);
 });

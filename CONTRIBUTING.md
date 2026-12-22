@@ -2,7 +2,7 @@
 
 ## Build
 
-You need Node 22 or later and the .NET 8 SDK or later (for the XAML language server).
+You need Node 24.5 or later and the .NET 8 SDK or later (for the XAML language server).
 
 ```sh
 npm ci

@@ -17,12 +17,16 @@ const files: Record<string, string> = {
   'paper.pdf': '',
 };
 const vault = new Vault(ROOT, () => Object.keys(files).map((f) => path.join(ROOT, f)));
+/** A file's name in `files`, which is written with `/` on every system. */
+const rel = (file: string) => path.relative(ROOT, file).split(path.sep).join('/');
 const renderer = new NoteRenderer({
   resolve: (link, from) => vault.resolve(link, from),
-  read: (file) => files[path.relative(ROOT, file)],
-  resourceUrl: (file) => `res://${path.relative(ROOT, file)}`,
+  read: (file) => files[rel(file)],
+  resourceUrl: (file) => `res://${rel(file)}`,
 });
-const render = (src: string, file = 'Home.md') => renderer.render(src, path.join(ROOT, file)).html;
+/** The note's HTML, with the file paths in it written with `/` so the tests read the same on Windows. */
+const render = (src: string, file = 'Home.md') =>
+  renderer.render(src, path.join(ROOT, file)).html.replace(/data-file="[^"]*"/g, (attr) => attr.split(path.sep).join('/'));
 
 test('vault resolves by name, path, relative path, case-insensitively', () => {
   const home = path.join(ROOT, 'Home.md');
@@ -37,8 +41,8 @@ test('vault resolves by name, path, relative path, case-insensitively', () => {
 });
 
 test('findVaultRoot walks up to the folder holding .obsidian', () => {
-  const dirs = new Set(['/a/b/.obsidian']);
-  assert.equal(findVaultRoot('/a/b/c/d/note.md', (p) => dirs.has(p)), '/a/b');
+  const dirs = new Set([path.resolve('/a/b/.obsidian')]);
+  assert.equal(findVaultRoot('/a/b/c/d/note.md', (p) => dirs.has(p)), path.resolve('/a/b'));
   assert.equal(findVaultRoot('/x/note.md', (p) => dirs.has(p)), undefined);
 });
 

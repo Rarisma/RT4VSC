@@ -19,6 +19,10 @@
          a multi-megabyte file nothing ever runs. -->
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <UseAppHost>false</UseAppHost>
+
+    <!-- Source Link rejects this repository's SHA-256 commit ids, which fails the build, and nothing
+         here needs it: the release has no symbols and no NuGet package. -->
+    <EnableSourceLink>false</EnableSourceLink>
   </PropertyGroup>
 
   <!-- Release only, so `dotnet test` (which builds Debug) keeps its symbols and its readable

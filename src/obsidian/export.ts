@@ -388,7 +388,7 @@ function collectImages(text: string, file: string, ctx: Ctx): void {
   for (let m = re.exec(text); m; m = re.exec(text)) {
     const target = m[1] ?? m[2];
     if (/^[a-z][a-z0-9+.-]*:/i.test(target) && !/^[a-z]:[\\/]/i.test(target)) continue;
-    const abs = path.isAbsolute(target) ? target : ctx.host.resolve(target, file);
+    const abs = path.isAbsolute(target) ? path.normalize(target) : ctx.host.resolve(target, file);
     if (abs) ctx.resources.add(abs);
   }
 }
