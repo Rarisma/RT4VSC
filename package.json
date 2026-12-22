@@ -2,7 +2,7 @@
   "name": "rt4vsc",
   "displayName": "RT4VSC",
   "description": "Rarisma Tweaks for Visual Studio Code: Obsidian-style markdown editing, a Zotero library, a PDF viewer that fits the text, Uno & Avalonia XAML support, tmux sessions and the Pi coding agent, in one extension.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "rarisma",
   "license": "MIT",
   "icon": "media/icon.png",

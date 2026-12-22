@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- **Markdown**: on Windows, exporting a note no longer passes the folder of each embedded image to Pandoc twice.
+- Updated the bundled libraries, including the PDF renderer (PDF.js 6.5), the Markdown parser, code highlighting and the XAML language client and server.
+
 ## 1.0.0
 
 First public release.
