@@ -1,0 +1,6 @@
+<Page x:Class="Mini.App.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:controls="using:Mini.App.Controls">
+  <Grid><TextBlock x:Name="Title" Text="{StaticResource AccentBrush}" /><controls:Badge Label="new" /></Grid>
+</Page>

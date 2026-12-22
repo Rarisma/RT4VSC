@@ -1,0 +1,103 @@
+/* RT4VSC shared webview theme: everything comes from the user's VS Code theme (the --vscode-*
+ * variables VS Code injects into webviews), so the Obsidian editor and the Pi chat look like the
+ * rest of VS Code under any theme, including high contrast. Loaded before each webview's own CSS. */
+
+:root {
+  /* Surfaces and text */
+  --rt-fg: var(--vscode-editor-foreground, var(--vscode-foreground));
+  --rt-muted: var(--vscode-descriptionForeground);
+  --rt-faint: var(--vscode-disabledForeground, color-mix(in srgb, var(--vscode-foreground) 45%, transparent));
+  --rt-border: var(--vscode-widget-border, var(--vscode-editorWidget-border, var(--vscode-panel-border, rgba(128, 128, 128, 0.3))));
+  --rt-contrast-border: var(--vscode-contrastBorder, transparent);
+  --rt-widget-bg: var(--vscode-editorWidget-background);
+  --rt-hover-bg: var(--vscode-toolbar-hoverBackground, var(--vscode-list-hoverBackground));
+  --rt-shadow: 0 4px 16px var(--vscode-widget-shadow, rgba(0, 0, 0, 0.25));
+  --rt-code-bg: var(--vscode-textCodeBlock-background, color-mix(in srgb, var(--vscode-foreground) 8%, transparent));
+
+  /* Accents */
+  --rt-link: var(--vscode-textLink-foreground);
+  --rt-link-hover: var(--vscode-textLink-activeForeground, var(--vscode-textLink-foreground));
+  --rt-accent: var(--vscode-button-background);
+  --rt-on-accent: var(--vscode-button-foreground);
+  --rt-focus: var(--vscode-focusBorder);
+  --rt-cursor: var(--vscode-editorCursor-foreground, var(--vscode-foreground));
+  --rt-selection: var(--vscode-editor-selectionBackground);
+  --rt-highlight: var(--vscode-editor-findMatchHighlightBackground, rgba(234, 92, 0, 0.33));
+  --rt-error: var(--vscode-errorForeground);
+  --rt-warning: var(--vscode-editorWarning-foreground);
+  --rt-success: var(--vscode-testing-iconPassed, var(--vscode-charts-green));
+  --rt-add-bg: var(--vscode-diffEditor-insertedLineBackground, var(--vscode-diffEditor-insertedTextBackground));
+  --rt-del-bg: var(--vscode-diffEditor-removedLineBackground, var(--vscode-diffEditor-removedTextBackground));
+
+  /* Named colours (callouts, tags): the theme's chart and terminal palette. */
+  --rt-red: var(--vscode-charts-red, var(--vscode-terminal-ansiRed));
+  --rt-orange: var(--vscode-charts-orange, var(--vscode-terminal-ansiYellow));
+  --rt-yellow: var(--vscode-charts-yellow, var(--vscode-terminal-ansiYellow));
+  --rt-green: var(--vscode-charts-green, var(--vscode-terminal-ansiGreen));
+  --rt-cyan: var(--vscode-terminal-ansiCyan, var(--vscode-charts-blue));
+  --rt-blue: var(--vscode-charts-blue, var(--vscode-terminal-ansiBlue));
+  --rt-purple: var(--vscode-charts-purple, var(--vscode-terminal-ansiMagenta));
+  --rt-pink: var(--vscode-terminal-ansiMagenta, var(--vscode-charts-purple));
+  --rt-grey: var(--vscode-descriptionForeground);
+
+  /* Syntax colours. Webviews can't see the theme's token colours, so these use the closest
+   * themed equivalents VS Code does expose (debug values and symbol icons). */
+  --rt-tok-comment: var(--vscode-descriptionForeground);
+  --rt-tok-keyword: var(--vscode-debugTokenExpression-name, var(--vscode-symbolIcon-keywordForeground));
+  --rt-tok-string: var(--vscode-debugTokenExpression-string, var(--vscode-symbolIcon-stringForeground));
+  --rt-tok-number: var(--vscode-debugTokenExpression-number, var(--vscode-symbolIcon-numberForeground));
+  --rt-tok-literal: var(--vscode-debugTokenExpression-boolean, var(--vscode-symbolIcon-booleanForeground));
+  --rt-tok-function: var(--vscode-symbolIcon-functionForeground, var(--vscode-symbolIcon-methodForeground));
+  --rt-tok-type: var(--vscode-symbolIcon-classForeground, var(--vscode-symbolIcon-typeParameterForeground));
+  --rt-tok-variable: var(--vscode-symbolIcon-variableForeground, var(--vscode-symbolIcon-fieldForeground));
+  --rt-tok-tag: var(--vscode-symbolIcon-keywordForeground, var(--vscode-debugTokenExpression-name));
+  --rt-tok-error: var(--vscode-debugTokenExpression-error, var(--vscode-errorForeground));
+}
+
+/* Scrollbars like VS Code's own. */
+::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--vscode-scrollbarSlider-background); }
+::-webkit-scrollbar-thumb:hover { background: var(--vscode-scrollbarSlider-hoverBackground); }
+::-webkit-scrollbar-thumb:active { background: var(--vscode-scrollbarSlider-activeBackground); }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* highlight.js (rendered code blocks) */
+.hljs-comment, .hljs-quote { color: var(--rt-tok-comment); font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-doctag, .hljs-template-tag, .hljs-meta .hljs-keyword { color: var(--rt-tok-keyword); }
+.hljs-string, .hljs-regexp, .hljs-template-variable, .hljs-addition { color: var(--rt-tok-string); }
+.hljs-number, .hljs-symbol, .hljs-bullet { color: var(--rt-tok-number); }
+.hljs-literal { color: var(--rt-tok-literal); }
+.hljs-title, .hljs-title.function_, .hljs-section, .hljs-selector-id { color: var(--rt-tok-function); }
+.hljs-title.class_, .hljs-type, .hljs-built_in, .hljs-selector-class { color: var(--rt-tok-type); }
+.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-params, .hljs-property { color: var(--rt-tok-variable); }
+.hljs-meta, .hljs-tag, .hljs-name { color: var(--rt-tok-tag); }
+.hljs-deletion { color: var(--rt-tok-error); }
+.hljs-punctuation, .hljs-operator { color: var(--rt-muted); }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: bold; }
+
+/* CodeMirror token classes (code being edited), same colours. */
+.rt-code .tok-comment { color: var(--rt-tok-comment); font-style: italic; }
+.rt-code .tok-keyword, .rt-code .tok-operatorKeyword, .rt-code .tok-controlKeyword, .rt-code .tok-modifier { color: var(--rt-tok-keyword); }
+.rt-code .tok-string, .rt-code .tok-string2 { color: var(--rt-tok-string); }
+.rt-code .tok-number { color: var(--rt-tok-number); }
+.rt-code .tok-bool, .rt-code .tok-atom, .rt-code .tok-literal { color: var(--rt-tok-literal); }
+.rt-code .tok-definition, .rt-code .tok-macroName, .rt-code .tok-function { color: var(--rt-tok-function); }
+.rt-code .tok-typeName, .rt-code .tok-className, .rt-code .tok-namespace { color: var(--rt-tok-type); }
+.rt-code .tok-propertyName, .rt-code .tok-variableName2, .rt-code .tok-attributeName { color: var(--rt-tok-variable); }
+.rt-code .tok-tagName { color: var(--rt-tok-tag); }
+.rt-code .tok-invalid { color: var(--rt-tok-error); }
+.rt-code .tok-operator, .rt-code .tok-punctuation { color: var(--rt-muted); }
+
+/* Context menus drawn by the webviews (e.g. spelling suggestions) look like VS Code's. */
+.rt-menu {
+  position: fixed; z-index: 40; min-width: 160px; padding: 4px 0;
+  background: var(--vscode-menu-background); color: var(--vscode-menu-foreground);
+  border: 1px solid var(--vscode-menu-border, var(--rt-border)); border-radius: 5px; box-shadow: var(--rt-shadow);
+  font-family: var(--vscode-font-family); font-size: var(--vscode-font-size, 13px);
+}
+.rt-menu .menu-item { padding: 3px 20px; margin: 0 4px; border-radius: 3px; cursor: default; white-space: nowrap; }
+.rt-menu .menu-item:hover { background: var(--vscode-menu-selectionBackground); color: var(--vscode-menu-selectionForeground); }
+.rt-menu .menu-item.is-disabled { color: var(--rt-faint); }
+.rt-menu .menu-item.is-disabled:hover { background: none; color: var(--rt-faint); }
+.rt-menu .menu-separator { height: 1px; margin: 4px 0; background: var(--vscode-menu-separatorBackground, var(--rt-border)); }

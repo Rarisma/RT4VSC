@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      npm: { patterns: ['*'], update-types: [minor, patch] }
+    ignore:
+      # Must not be newer than engines.vscode.
+      - dependency-name: '@types/vscode'
+  - package-ecosystem: nuget
+    directory: /xaml-server
+    schedule: { interval: monthly }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

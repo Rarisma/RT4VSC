@@ -1,0 +1,22 @@
+name: Bug report
+description: Something doesn't work
+labels: [bug]
+body:
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options: [Markdown, Zotero, PDF viewer, XAML, tmux, Pi, Browser links, Something else]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Steps to reproduce help most. Remove anything private from notes, paths and logs.
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes:
+      label: RT4VSC version, VS Code version and operating system
+      placeholder: RT4VSC 1.0.0, VS Code 1.106.0, macOS 15
+    validations: { required: true }

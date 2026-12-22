@@ -1,0 +1,81 @@
+><Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+#^ source.xaml punctuation.definition.tag.xaml
+# ^^^^ source.xaml entity.name.tag.xaml
+#     ^ source.xaml
+#      ^^^^^ source.xaml keyword.other.xmlns.xaml
+#           ^ source.xaml punctuation.separator.key-value.xaml
+#            ^ source.xaml string.quoted.double.xaml
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.xaml string.quoted.double.xaml
+#                                                                      ^ source.xaml string.quoted.double.xaml
+#                                                                       ^ source.xaml punctuation.definition.tag.xaml
+>  <TextBlock Text="{Binding Title, Mode=OneWay}"
+#^^ source.xaml
+#  ^ source.xaml punctuation.definition.tag.xaml
+#   ^^^^^^^^^ source.xaml entity.name.tag.xaml
+#            ^ source.xaml
+#             ^^^^ source.xaml entity.other.attribute-name.xaml
+#                 ^ source.xaml punctuation.separator.key-value.xaml
+#                  ^ source.xaml string.quoted.double.xaml
+#                   ^ source.xaml string.quoted.double.xaml punctuation.definition.markup-extension.begin.xaml
+#                    ^^^^^^^ source.xaml string.quoted.double.xaml support.class.markup-extension.xaml
+#                           ^^^^^^ source.xaml string.quoted.double.xaml
+#                                 ^ source.xaml string.quoted.double.xaml punctuation.separator.parameters.xaml
+#                                  ^ source.xaml string.quoted.double.xaml
+#                                   ^^^^ source.xaml string.quoted.double.xaml variable.other.markup-member.xaml
+#                                       ^ source.xaml string.quoted.double.xaml punctuation.separator.key-value.xaml
+#                                        ^^^^^^ source.xaml string.quoted.double.xaml
+#                                              ^ source.xaml string.quoted.double.xaml punctuation.definition.markup-extension.end.xaml
+#                                               ^ source.xaml string.quoted.double.xaml
+>             Foreground="{ThemeResource AccentBrush}"
+#^^^^^^^^^^^^^ source.xaml
+#             ^^^^^^^^^^ source.xaml entity.other.attribute-name.xaml
+#                       ^ source.xaml punctuation.separator.key-value.xaml
+#                        ^ source.xaml string.quoted.double.xaml
+#                         ^ source.xaml string.quoted.double.xaml punctuation.definition.markup-extension.begin.xaml
+#                          ^^^^^^^^^^^^^ source.xaml string.quoted.double.xaml support.class.markup-extension.xaml
+#                                       ^^^^^^^^^^^^ source.xaml string.quoted.double.xaml
+#                                                   ^ source.xaml string.quoted.double.xaml punctuation.definition.markup-extension.end.xaml
+#                                                    ^ source.xaml string.quoted.double.xaml
+>             Width="{x:Bind ViewModel.Width, Mode=TwoWay}"
+#^^^^^^^^^^^^^ source.xaml
+#             ^^^^^ source.xaml entity.other.attribute-name.xaml
+#                  ^ source.xaml punctuation.separator.key-value.xaml
+#                   ^ source.xaml string.quoted.double.xaml
+#                    ^ source.xaml string.quoted.double.xaml punctuation.definition.markup-extension.begin.xaml
+#                     ^^^^^^ source.xaml string.quoted.double.xaml support.class.markup-extension.xaml
+#                           ^^^^^^^^^^^^^^^^ source.xaml string.quoted.double.xaml
+#                                           ^ source.xaml string.quoted.double.xaml punctuation.separator.parameters.xaml
+#                                            ^ source.xaml string.quoted.double.xaml
+#                                             ^^^^ source.xaml string.quoted.double.xaml variable.other.markup-member.xaml
+#                                                 ^ source.xaml string.quoted.double.xaml punctuation.separator.key-value.xaml
+#                                                  ^^^^^^ source.xaml string.quoted.double.xaml
+#                                                        ^ source.xaml string.quoted.double.xaml punctuation.definition.markup-extension.end.xaml
+#                                                         ^ source.xaml string.quoted.double.xaml
+>             Tag="{Binding Source={StaticResource Locator}, Path=Main}" />
+#^^^^^^^^^^^^^ source.xaml
+#             ^^^ source.xaml entity.other.attribute-name.xaml
+#                ^ source.xaml punctuation.separator.key-value.xaml
+#                 ^ source.xaml string.quoted.double.xaml
+#                  ^ source.xaml string.quoted.double.xaml punctuation.definition.markup-extension.begin.xaml
+#                   ^^^^^^^ source.xaml string.quoted.double.xaml support.class.markup-extension.xaml
+#                          ^ source.xaml string.quoted.double.xaml
+#                           ^^^^^^ source.xaml string.quoted.double.xaml variable.other.markup-member.xaml
+#                                 ^ source.xaml string.quoted.double.xaml punctuation.separator.key-value.xaml
+#                                  ^ source.xaml string.quoted.double.xaml punctuation.definition.markup-extension.begin.xaml
+#                                   ^^^^^^^^^^^^^^ source.xaml string.quoted.double.xaml support.class.markup-extension.xaml
+#                                                 ^^^^^^^^ source.xaml string.quoted.double.xaml
+#                                                         ^ source.xaml string.quoted.double.xaml punctuation.definition.markup-extension.end.xaml
+#                                                          ^ source.xaml string.quoted.double.xaml punctuation.separator.parameters.xaml
+#                                                           ^ source.xaml string.quoted.double.xaml
+#                                                            ^^^^ source.xaml string.quoted.double.xaml variable.other.markup-member.xaml
+#                                                                ^ source.xaml string.quoted.double.xaml punctuation.separator.key-value.xaml
+#                                                                 ^^^^ source.xaml string.quoted.double.xaml
+#                                                                     ^ source.xaml string.quoted.double.xaml punctuation.definition.markup-extension.end.xaml
+#                                                                      ^ source.xaml string.quoted.double.xaml
+#                                                                       ^ source.xaml
+#                                                                        ^^ source.xaml punctuation.definition.tag.xaml
+></Page>
+#^^ source.xaml punctuation.definition.tag.xaml
+#  ^^^^ source.xaml entity.name.tag.xaml
+#      ^ source.xaml punctuation.definition.tag.xaml
+>

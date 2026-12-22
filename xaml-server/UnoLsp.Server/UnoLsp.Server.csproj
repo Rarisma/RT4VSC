@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\UnoLsp.Parsing\UnoLsp.Parsing.csproj" />
+    <ProjectReference Include="..\UnoLsp.Metadata\UnoLsp.Metadata.csproj" />
+    <ProjectReference Include="..\UnoLsp.Features\UnoLsp.Features.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="OmniSharp.Extensions.LanguageServer" Version="0.19.9" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+</Project>

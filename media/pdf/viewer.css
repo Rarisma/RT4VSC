@@ -1,0 +1,163 @@
+/* RT4VSC PDF viewer. The paper stays white; everything around it follows the VS Code theme. */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
+body {
+  background: var(--vscode-editor-background);
+  color: var(--vscode-foreground);
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+}
+[hidden] { display: none !important; }
+
+#viewer {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  outline: none;
+}
+/* Fit content width: the margins hang off both sides, so there's nothing to scroll to sideways. */
+#viewer.clip-x { overflow-x: hidden; }
+
+#pages {
+  position: relative;
+  padding: 10px 0 48px;
+}
+
+.page {
+  position: relative;
+  margin-bottom: 10px;
+  background: #fff;
+  box-shadow: 0 1px 4px var(--vscode-widget-shadow, rgba(0, 0, 0, 0.3));
+  /* pdf.js's text layer sizes itself from these (round() needs the steps). */
+  --scale-round-x: 1px;
+  --scale-round-y: 1px;
+  --user-unit: 1;
+  overflow: hidden;
+}
+.page-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---- pdf.js text layer (from pdfjs-dist/web/pdf_viewer.css, trimmed) ---- */
+.textLayer {
+  color-scheme: only light;
+  position: absolute;
+  text-align: initial;
+  inset: 0;
+  overflow: clip;
+  opacity: 1;
+  line-height: 1;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  caret-color: CanvasText;
+  z-index: 0;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+.textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+.textLayer > :not(.markedContent),
+.textLayer .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+.textLayer .markedContent { display: contents; }
+.textLayer span[role="img"] { user-select: none; cursor: default; }
+.textLayer ::selection { background: rgba(0, 0, 255, 0.25); background: color-mix(in srgb, AccentColor, transparent 75%); }
+.textLayer br::selection { background: transparent; }
+.textLayer .endOfContent {
+  display: block;
+  position: absolute;
+  inset: 100% 0 0;
+  z-index: 0;
+  cursor: default;
+  user-select: none;
+}
+.textLayer.selecting .endOfContent { top: 0; }
+[data-main-rotation="90"] { transform: rotate(90deg) translateY(-100%); }
+[data-main-rotation="180"] { transform: rotate(180deg) translate(-100%, -100%); }
+[data-main-rotation="270"] { transform: rotate(270deg) translateX(-100%); }
+
+/* Find matches (CSS Custom Highlight API; the text itself is transparent). */
+::highlight(rt-find) { background-color: rgba(255, 200, 0, 0.4); }
+::highlight(rt-find-current) { background-color: rgba(255, 120, 0, 0.6); }
+
+/* ---- links ---- */
+.linkLayer { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.linkLayer a { position: absolute; pointer-events: auto; cursor: pointer; }
+.linkLayer a:hover { background: rgba(0, 100, 255, 0.08); }
+
+/* ---- find bar (styled like VS Code's find widget) ---- */
+#findbar {
+  position: absolute;
+  top: 0;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  background: var(--vscode-editorWidget-background);
+  color: var(--vscode-editorWidget-foreground, var(--vscode-foreground));
+  border: 1px solid var(--vscode-editorWidget-border, var(--vscode-widget-border, transparent));
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 2px 8px var(--vscode-widget-shadow, rgba(0, 0, 0, 0.3));
+  z-index: 20;
+}
+#find-input {
+  width: 220px;
+  padding: 3px 6px;
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-input-border, transparent);
+  border-radius: 2px;
+  font: inherit;
+}
+#find-input:focus { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
+#findbar.no-results #find-input { border-color: var(--vscode-inputValidation-errorBorder, #be1100); }
+#find-count { min-width: 74px; padding: 0 6px; font-size: 12px; color: var(--vscode-descriptionForeground); white-space: nowrap; }
+#findbar.no-results #find-count { color: var(--vscode-errorForeground); }
+#findbar button {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+#findbar button:hover { background: var(--vscode-toolbar-hoverBackground); }
+
+/* ---- loading / error message ---- */
+#message {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 8px 14px;
+  border-radius: 4px;
+  color: var(--vscode-descriptionForeground);
+  max-width: 80%;
+  text-align: center;
+  z-index: 5;
+}
+#message.error { color: var(--vscode-errorForeground); }

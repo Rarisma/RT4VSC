@@ -1,0 +1,8 @@
+<Page x:Class="Multi.App.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:lib="using:Multi.Lib.Controls">
+  <Grid>
+    <lib:Gauge Level="3" lib:Gauge.Pulse="True" Foreground="{StaticResource LibBrush}" />
+  </Grid>
+</Page>

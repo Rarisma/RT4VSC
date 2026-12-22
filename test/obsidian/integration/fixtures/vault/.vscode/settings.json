@@ -1,0 +1,6 @@
+{
+  "rt4vsc.obsidian.fontSize": 17,
+  "workbench.editorAssociations": {
+    "*.migrationtest": "rt4vsc.obsidian.reader"
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+out/
+dist/
+bin/
+obj/
+*.vsix
+.vscode-test/
+.DS_Store
+# Pi makes this in the fixture vault when the integration tests start it.
+/test/obsidian/integration/fixtures/vault/.pi/
+
+# The optional private add-on (see CONTRIBUTING.md) and local planning notes. Neither is in the public repo.
+/private/
+/docs/xaml/superpowers/

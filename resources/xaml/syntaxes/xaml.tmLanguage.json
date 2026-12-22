@@ -1,0 +1,108 @@
+{
+  "name": "XAML",
+  "scopeName": "source.xaml",
+  "fileTypes": ["xaml", "axaml"],
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#cdata" },
+    { "include": "#processing-instruction" },
+    { "include": "#tag" }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.block.xaml",
+      "begin": "<!--", "end": "-->"
+    },
+    "cdata": {
+      "name": "string.unquoted.cdata.xaml",
+      "begin": "<!\\[CDATA\\[", "end": "\\]\\]>"
+    },
+    "processing-instruction": {
+      "name": "meta.tag.preprocessor.xaml",
+      "begin": "<\\?", "end": "\\?>",
+      "patterns": [{ "include": "#attribute" }]
+    },
+    "tag": {
+      "begin": "(</?)(?:((?:android|ios|wasm|macos|skia|netstdref|win|not_android|not_ios|not_wasm|not_macos|not_skia|not_netstdref|not_win))(:)|(?:([-\\w.]+)(:))?)([-\\w.]+)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.xaml" },
+        "2": { "name": "entity.name.tag.namespace.uno-conditional.xaml" },
+        "3": { "name": "punctuation.separator.namespace.xaml" },
+        "4": { "name": "entity.name.tag.namespace.xaml" },
+        "5": { "name": "punctuation.separator.namespace.xaml" },
+        "6": { "name": "entity.name.tag.xaml" }
+      },
+      "end": "(/?>)",
+      "endCaptures": { "1": { "name": "punctuation.definition.tag.xaml" } },
+      "patterns": [{ "include": "#attribute" }]
+    },
+    "attribute": {
+      "patterns": [
+        {
+          "match": "\\b(x|mc|d)(:)([-\\w.]+)\\s*(=)",
+          "captures": {
+            "1": { "name": "keyword.other.directive.namespace.xaml" },
+            "2": { "name": "punctuation.separator.namespace.xaml" },
+            "3": { "name": "keyword.other.directive.xaml" },
+            "4": { "name": "punctuation.separator.key-value.xaml" }
+          }
+        },
+        {
+          "match": "\\b(xmlns)(?:(:)([-\\w.]+))?\\s*(=)",
+          "captures": {
+            "1": { "name": "keyword.other.xmlns.xaml" },
+            "2": { "name": "punctuation.separator.namespace.xaml" },
+            "3": { "name": "entity.name.tag.namespace.xaml" },
+            "4": { "name": "punctuation.separator.key-value.xaml" }
+          }
+        },
+        {
+          "match": "\\b(?:((?:android|ios|wasm|macos|skia|netstdref|win|not_android|not_ios|not_wasm|not_macos|not_skia|not_netstdref|not_win))(:)|([-\\w]+)(:))?([-\\w.]+)\\s*(=)",
+          "captures": {
+            "1": { "name": "entity.name.tag.namespace.uno-conditional.xaml" },
+            "2": { "name": "punctuation.separator.namespace.xaml" },
+            "3": { "name": "entity.name.tag.namespace.xaml" },
+            "4": { "name": "punctuation.separator.namespace.xaml" },
+            "5": { "name": "entity.other.attribute-name.xaml" },
+            "6": { "name": "punctuation.separator.key-value.xaml" }
+          }
+        },
+        { "include": "#attribute-string" }
+      ]
+    },
+    "attribute-string": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.xaml",
+          "begin": "\"", "end": "\"",
+          "patterns": [{ "include": "#markup-extension" }]
+        },
+        {
+          "name": "string.quoted.single.xaml",
+          "begin": "'", "end": "'",
+          "patterns": [{ "include": "#markup-extension" }]
+        }
+      ]
+    },
+    "markup-extension": {
+      "begin": "(\\{)(?!\\})\\s*([-\\w]+(?::[-\\w]+)?)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.markup-extension.begin.xaml" },
+        "2": { "name": "support.class.markup-extension.xaml" }
+      },
+      "end": "\\}",
+      "endCaptures": { "0": { "name": "punctuation.definition.markup-extension.end.xaml" } },
+      "patterns": [
+        { "include": "#markup-extension" },
+        {
+          "match": "([-\\w]+)\\s*(=)",
+          "captures": {
+            "1": { "name": "variable.other.markup-member.xaml" },
+            "2": { "name": "punctuation.separator.key-value.xaml" }
+          }
+        },
+        { "match": ",", "name": "punctuation.separator.parameters.xaml" }
+      ]
+    }
+  }
+}

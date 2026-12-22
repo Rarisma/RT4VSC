@@ -1,0 +1,2038 @@
+{
+  "name": "rt4vsc",
+  "displayName": "RT4VSC",
+  "description": "Rarisma Tweaks for Visual Studio Code: Obsidian-style markdown editing, a Zotero library, a PDF viewer that fits the text, Uno & Avalonia XAML support, tmux sessions and the Pi coding agent, in one extension.",
+  "version": "1.0.0",
+  "publisher": "rarisma",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1e1e2e",
+    "theme": "dark"
+  },
+  "pricing": "Free",
+  "homepage": "https://github.com/Rarisma/RT4VSC#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rarisma/RT4VSC.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Rarisma/RT4VSC/issues"
+  },
+  "engines": {
+    "vscode": "^1.106.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "markdown",
+    "obsidian",
+    "notes",
+    "zotero",
+    "pdf",
+    "xaml",
+    "uno platform",
+    "avalonia",
+    "tmux",
+    "pi"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:xaml",
+    "workspaceContains:**/*.axaml",
+    "onLanguage:markdown",
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "rt4vsc-zotero",
+          "title": "Zotero",
+          "icon": "media/zotero.svg"
+        }
+      ],
+      "secondarySidebar": [
+        {
+          "id": "rt4vsc-pi",
+          "title": "Pi",
+          "icon": "media/pi/pi.svg"
+        }
+      ]
+    },
+    "views": {
+      "rt4vsc-zotero": [
+        {
+          "id": "rt4vsc.zotero.library",
+          "name": "Library",
+          "when": "config.rt4vsc.zotero.enabled"
+        }
+      ],
+      "rt4vsc-pi": [
+        {
+          "id": "rt4vsc.pi.chat",
+          "name": "Pi",
+          "type": "webview",
+          "icon": "media/pi/pi.svg",
+          "when": "config.rt4vsc.pi.enabled"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "rt4vsc.zotero.library",
+        "contents": "Connect your Zotero account with an API key. Create one at [zotero.org/settings/keys/new](https://www.zotero.org/settings/keys/new) and tick \"Allow library access\" and \"Allow write access\".\n[Set API Key](command:rt4vsc.zotero.setApiKey)",
+        "when": "!rt4vsc.zotero.configured"
+      }
+    ],
+    "commands": [
+      {
+        "command": "rt4vsc.zotero.setApiKey",
+        "title": "Set API Key",
+        "category": "Zotero"
+      },
+      {
+        "command": "rt4vsc.zotero.clearApiKey",
+        "title": "Sign Out (Forget API Key)",
+        "category": "Zotero"
+      },
+      {
+        "command": "rt4vsc.zotero.refresh",
+        "title": "Refresh",
+        "category": "Zotero",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "rt4vsc.zotero.search",
+        "title": "Search Library",
+        "category": "Zotero",
+        "icon": "$(search)"
+      },
+      {
+        "command": "rt4vsc.zotero.clearSearch",
+        "title": "Clear Search",
+        "category": "Zotero",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "rt4vsc.zotero.addByIdentifier",
+        "title": "Add by DOI / arXiv…",
+        "category": "Zotero",
+        "icon": "$(add)"
+      },
+      {
+        "command": "rt4vsc.zotero.addPdf",
+        "title": "Add PDF File…",
+        "category": "Zotero",
+        "icon": "$(file-add)"
+      },
+      {
+        "command": "rt4vsc.zotero.attachPdf",
+        "title": "Attach PDF File…",
+        "category": "Zotero"
+      },
+      {
+        "command": "rt4vsc.zotero.open",
+        "title": "Open PDF",
+        "category": "Zotero",
+        "icon": "$(file-pdf)"
+      },
+      {
+        "command": "rt4vsc.zotero.copyBibtex",
+        "title": "Copy BibTeX",
+        "category": "Zotero"
+      },
+      {
+        "command": "rt4vsc.zotero.copyCitation",
+        "title": "Copy Citation",
+        "category": "Zotero"
+      },
+      {
+        "command": "rt4vsc.zotero.openInWeb",
+        "title": "Open on zotero.org",
+        "category": "Zotero"
+      },
+      {
+        "command": "rt4vsc.zotero.removeFromCollection",
+        "title": "Remove from Collection",
+        "category": "Zotero"
+      },
+      {
+        "command": "rt4vsc.zotero.trash",
+        "title": "Move to Trash",
+        "category": "Zotero",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "rt4vsc.xaml.newPage",
+        "title": "New Page",
+        "category": "Uno"
+      },
+      {
+        "command": "rt4vsc.xaml.newUserControl",
+        "title": "New UserControl",
+        "category": "Uno"
+      },
+      {
+        "command": "rt4vsc.xaml.newResourceDictionary",
+        "title": "New ResourceDictionary",
+        "category": "Uno"
+      },
+      {
+        "command": "rt4vsc.xaml.avalonia.newWindow",
+        "title": "New Window",
+        "category": "Avalonia"
+      },
+      {
+        "command": "rt4vsc.xaml.avalonia.newUserControl",
+        "title": "New UserControl",
+        "category": "Avalonia"
+      },
+      {
+        "command": "rt4vsc.xaml.avalonia.newResourceDictionary",
+        "title": "New ResourceDictionary",
+        "category": "Avalonia"
+      },
+      {
+        "command": "rt4vsc.xaml.avalonia.newStyles",
+        "title": "New Styles",
+        "category": "Avalonia"
+      },
+      {
+        "command": "rt4vsc.xaml.switchCodeBehind",
+        "title": "Switch Markup ↔ Code-Behind",
+        "category": "XAML"
+      },
+      {
+        "command": "rt4vsc.markdown.toggleMode",
+        "title": "Toggle Live Preview / Text Editor",
+        "category": "Markdown (RT4VSC)",
+        "icon": "$(book)"
+      },
+      {
+        "command": "rt4vsc.markdown.openReader",
+        "title": "Open in Live Preview",
+        "category": "Markdown (RT4VSC)",
+        "icon": "$(book)"
+      },
+      {
+        "command": "rt4vsc.markdown.back",
+        "title": "Navigate Back",
+        "category": "Markdown (RT4VSC)",
+        "icon": "$(arrow-left)"
+      },
+      {
+        "command": "rt4vsc.markdown.forward",
+        "title": "Navigate Forward",
+        "category": "Markdown (RT4VSC)",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "rt4vsc.markdown.followLink",
+        "title": "Follow Link",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.insert.table",
+        "title": "Insert Table",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.insert.task",
+        "title": "Insert Checklist",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.insert.bullet",
+        "title": "Insert Bulleted List",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.insert.numbered",
+        "title": "Insert Numbered List",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.insert.quote",
+        "title": "Insert Quote",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.insert.callout",
+        "title": "Insert Callout",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.insert.code",
+        "title": "Insert Code Block",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.insert.math",
+        "title": "Insert Math Block",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.insert.divider",
+        "title": "Insert Divider",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.insert.wikilink",
+        "title": "Insert Internal Link [[ ]]",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.insert.link",
+        "title": "Insert External Link",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.insert.bold",
+        "title": "Format Bold",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.insert.italic",
+        "title": "Format Italic",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.insert.strike",
+        "title": "Format Strikethrough",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.insert.highlight",
+        "title": "Format Highlight",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.insert.inlineCode",
+        "title": "Format Code",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.tmux.open",
+        "title": "Attach to Session…",
+        "category": "tmux",
+        "icon": "$(terminal-tmux)"
+      },
+      {
+        "command": "rt4vsc.tmux.refresh",
+        "title": "Refresh Sessions",
+        "category": "tmux"
+      },
+      {
+        "command": "rt4vsc.pi.focus",
+        "title": "Focus Chat",
+        "category": "Pi"
+      },
+      {
+        "command": "rt4vsc.pi.newChat",
+        "title": "New Session",
+        "category": "Pi",
+        "icon": "$(add)"
+      },
+      {
+        "command": "rt4vsc.pi.sessions",
+        "title": "Resume Session…",
+        "category": "Pi",
+        "icon": "$(history)"
+      },
+      {
+        "command": "rt4vsc.pi.stop",
+        "title": "Stop",
+        "category": "Pi",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "rt4vsc.pi.compact",
+        "title": "Compact Conversation",
+        "category": "Pi"
+      },
+      {
+        "command": "rt4vsc.pi.rename",
+        "title": "Name Session…",
+        "category": "Pi"
+      },
+      {
+        "command": "rt4vsc.pi.export",
+        "title": "Export Session as HTML",
+        "category": "Pi"
+      },
+      {
+        "command": "rt4vsc.pi.changes",
+        "title": "Review Changed Files…",
+        "category": "Pi",
+        "icon": "$(diff-multiple)"
+      },
+      {
+        "command": "rt4vsc.pi.copyLast",
+        "title": "Copy Last Answer",
+        "category": "Pi"
+      },
+      {
+        "command": "rt4vsc.pi.restart",
+        "title": "Restart Pi",
+        "category": "Pi"
+      },
+      {
+        "command": "rt4vsc.pi.showLog",
+        "title": "Show Log",
+        "category": "Pi"
+      },
+      {
+        "command": "rt4vsc.pi.addSelection",
+        "title": "Add Selection to Chat",
+        "category": "Pi",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "rt4vsc.pi.addFile",
+        "title": "Add File to Chat",
+        "category": "Pi",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "rt4vsc.pi.debugInfo",
+        "title": "Debug Info",
+        "category": "Pi"
+      },
+      {
+        "command": "rt4vsc.pdf.open",
+        "title": "Open in PDF Viewer",
+        "category": "PDF",
+        "icon": "$(file-pdf)"
+      },
+      {
+        "command": "rt4vsc.pdf.zoomOut",
+        "title": "Zoom Out",
+        "category": "PDF",
+        "icon": "$(zoom-out)"
+      },
+      {
+        "command": "rt4vsc.pdf.zoomIn",
+        "title": "Zoom In",
+        "category": "PDF",
+        "icon": "$(zoom-in)"
+      },
+      {
+        "command": "rt4vsc.pdf.zoomReset",
+        "title": "Actual Size",
+        "category": "PDF"
+      },
+      {
+        "command": "rt4vsc.pdf.fitContent",
+        "title": "Fit Content Width (Hide Margins)",
+        "category": "PDF",
+        "icon": "$(arrow-both)"
+      },
+      {
+        "command": "rt4vsc.pdf.fitWidth",
+        "title": "Fit Page Width",
+        "category": "PDF"
+      },
+      {
+        "command": "rt4vsc.pdf.fitPage",
+        "title": "Fit Whole Page",
+        "category": "PDF",
+        "icon": "$(screen-normal)"
+      },
+      {
+        "command": "rt4vsc.pdf.prevPage",
+        "title": "Previous Page",
+        "category": "PDF",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "rt4vsc.pdf.nextPage",
+        "title": "Next Page",
+        "category": "PDF",
+        "icon": "$(arrow-down)"
+      },
+      {
+        "command": "rt4vsc.pdf.firstPage",
+        "title": "First Page",
+        "category": "PDF"
+      },
+      {
+        "command": "rt4vsc.pdf.lastPage",
+        "title": "Last Page",
+        "category": "PDF"
+      },
+      {
+        "command": "rt4vsc.pdf.goToPage",
+        "title": "Go to Page…",
+        "category": "PDF"
+      },
+      {
+        "command": "rt4vsc.pdf.find",
+        "title": "Find",
+        "category": "PDF",
+        "icon": "$(search)"
+      },
+      {
+        "command": "rt4vsc.pdf.findNext",
+        "title": "Find Next",
+        "category": "PDF"
+      },
+      {
+        "command": "rt4vsc.pdf.findPrev",
+        "title": "Find Previous",
+        "category": "PDF"
+      },
+      {
+        "command": "rt4vsc.pdf.rotateCw",
+        "title": "Rotate Clockwise",
+        "category": "PDF",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "rt4vsc.pdf.rotateCcw",
+        "title": "Rotate Counter-Clockwise",
+        "category": "PDF"
+      },
+      {
+        "command": "rt4vsc.pdf.reopenWith",
+        "title": "Reopen With Another Viewer…",
+        "category": "PDF"
+      },
+      {
+        "command": "rt4vsc.pdf.state",
+        "title": "Viewer State (debug)",
+        "category": "PDF"
+      },
+      {
+        "command": "rt4vsc.browser.newTab",
+        "title": "New Browser Tab",
+        "category": "Browser",
+        "icon": "$(add)"
+      },
+      {
+        "command": "rt4vsc.browser.openExternal",
+        "title": "Open Page in System Browser",
+        "category": "Browser",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "rt4vsc.markdown.export",
+        "title": "Export Note…",
+        "category": "Markdown (RT4VSC)",
+        "icon": "$(export)"
+      },
+      {
+        "command": "rt4vsc.markdown.export.docx",
+        "title": "Export Note to Word (.docx)",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.export.odt",
+        "title": "Export Note to OpenDocument (.odt)",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.export.latex",
+        "title": "Export Note to LaTeX (.tex)",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.export.pdf",
+        "title": "Export Note to PDF",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.wordCountDetails",
+        "title": "Word Count by Section",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.toggleLineNumbers",
+        "title": "Toggle Line Numbers",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.fixAllSpelling",
+        "title": "Fix All Spelling…",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.removeDoubleSpaces",
+        "title": "Remove Double Spaces",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.toggleRibbon",
+        "title": "Toggle Formatting Ribbon",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.find",
+        "title": "Find",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.replace",
+        "title": "Find and Replace",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.findNext",
+        "title": "Find Next",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.markdown.findPrevious",
+        "title": "Find Previous",
+        "category": "Markdown (RT4VSC)"
+      },
+      {
+        "command": "rt4vsc.gettingStarted",
+        "title": "Get Started",
+        "category": "RT4VSC"
+      },
+      {
+        "command": "rt4vsc.checkSetup",
+        "title": "Check Setup",
+        "category": "RT4VSC"
+      },
+      {
+        "command": "rt4vsc.markdown.useFolderForNotes",
+        "title": "Use This Folder for Notes",
+        "category": "Markdown (RT4VSC)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "rt4vsc.zotero.addByIdentifier",
+          "when": "view == rt4vsc.zotero.library && rt4vsc.zotero.configured",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rt4vsc.zotero.addPdf",
+          "when": "view == rt4vsc.zotero.library && rt4vsc.zotero.configured",
+          "group": "navigation@2"
+        },
+        {
+          "command": "rt4vsc.zotero.search",
+          "when": "view == rt4vsc.zotero.library && rt4vsc.zotero.configured",
+          "group": "navigation@3"
+        },
+        {
+          "command": "rt4vsc.zotero.clearSearch",
+          "when": "view == rt4vsc.zotero.library && rt4vsc.zotero.searching",
+          "group": "navigation@4"
+        },
+        {
+          "command": "rt4vsc.zotero.refresh",
+          "when": "view == rt4vsc.zotero.library && rt4vsc.zotero.configured",
+          "group": "navigation@5"
+        },
+        {
+          "command": "rt4vsc.zotero.setApiKey",
+          "when": "view == rt4vsc.zotero.library",
+          "group": "z@1"
+        },
+        {
+          "command": "rt4vsc.zotero.clearApiKey",
+          "when": "view == rt4vsc.zotero.library && rt4vsc.zotero.configured",
+          "group": "z@2"
+        },
+        {
+          "command": "rt4vsc.pi.stop",
+          "when": "view == rt4vsc.pi.chat && rt4vsc.pi.busy",
+          "group": "navigation@0"
+        },
+        {
+          "command": "rt4vsc.pi.changes",
+          "when": "view == rt4vsc.pi.chat",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rt4vsc.pi.sessions",
+          "when": "view == rt4vsc.pi.chat",
+          "group": "navigation@2"
+        },
+        {
+          "command": "rt4vsc.pi.newChat",
+          "when": "view == rt4vsc.pi.chat",
+          "group": "navigation@3"
+        },
+        {
+          "command": "rt4vsc.pi.rename",
+          "when": "view == rt4vsc.pi.chat",
+          "group": "1_session@1"
+        },
+        {
+          "command": "rt4vsc.pi.compact",
+          "when": "view == rt4vsc.pi.chat",
+          "group": "1_session@2"
+        },
+        {
+          "command": "rt4vsc.pi.export",
+          "when": "view == rt4vsc.pi.chat",
+          "group": "1_session@3"
+        },
+        {
+          "command": "rt4vsc.pi.copyLast",
+          "when": "view == rt4vsc.pi.chat",
+          "group": "1_session@4"
+        },
+        {
+          "command": "rt4vsc.pi.restart",
+          "when": "view == rt4vsc.pi.chat",
+          "group": "2_pi@1"
+        },
+        {
+          "command": "rt4vsc.pi.showLog",
+          "when": "view == rt4vsc.pi.chat",
+          "group": "2_pi@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "rt4vsc.zotero.trash",
+          "when": "view == rt4vsc.zotero.library && viewItem =~ /^(item|attachment)/",
+          "group": "inline"
+        },
+        {
+          "command": "rt4vsc.zotero.open",
+          "when": "view == rt4vsc.zotero.library && viewItem =~ /^(item|attachment)/",
+          "group": "1_open@1"
+        },
+        {
+          "command": "rt4vsc.zotero.openInWeb",
+          "when": "view == rt4vsc.zotero.library && viewItem =~ /^item/",
+          "group": "1_open@2"
+        },
+        {
+          "command": "rt4vsc.zotero.copyBibtex",
+          "when": "view == rt4vsc.zotero.library && viewItem =~ /^item/",
+          "group": "2_cite@1"
+        },
+        {
+          "command": "rt4vsc.zotero.copyCitation",
+          "when": "view == rt4vsc.zotero.library && viewItem =~ /^item/",
+          "group": "2_cite@2"
+        },
+        {
+          "command": "rt4vsc.zotero.attachPdf",
+          "when": "view == rt4vsc.zotero.library && viewItem =~ /^item/",
+          "group": "3_edit@1"
+        },
+        {
+          "command": "rt4vsc.zotero.addByIdentifier",
+          "when": "view == rt4vsc.zotero.library && viewItem == collection",
+          "group": "3_edit@1"
+        },
+        {
+          "command": "rt4vsc.zotero.addPdf",
+          "when": "view == rt4vsc.zotero.library && viewItem == collection",
+          "group": "3_edit@2"
+        },
+        {
+          "command": "rt4vsc.zotero.removeFromCollection",
+          "when": "view == rt4vsc.zotero.library && viewItem == item.inCollection",
+          "group": "4_remove@1"
+        },
+        {
+          "command": "rt4vsc.zotero.trash",
+          "when": "view == rt4vsc.zotero.library && viewItem =~ /^(item|attachment)/",
+          "group": "4_remove@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "rt4vsc.zotero.attachPdf",
+          "when": "false"
+        },
+        {
+          "command": "rt4vsc.zotero.removeFromCollection",
+          "when": "false"
+        },
+        {
+          "command": "rt4vsc.zotero.clearSearch",
+          "when": "config.rt4vsc.zotero.enabled && rt4vsc.zotero.searching"
+        },
+        {
+          "command": "rt4vsc.markdown.back",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.markdown.forward",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.markdown.openReader",
+          "when": "config.rt4vsc.markdown.enabled && editorLangId == markdown"
+        },
+        {
+          "command": "rt4vsc.markdown.followLink",
+          "when": "false"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.table",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.task",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.bullet",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.numbered",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.quote",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.callout",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.code",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.math",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.divider",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.wikilink",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.link",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.bold",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.italic",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.strike",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.highlight",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.inlineCode",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.pi.stop",
+          "when": "config.rt4vsc.pi.enabled && rt4vsc.pi.busy"
+        },
+        {
+          "command": "rt4vsc.pi.addSelection",
+          "when": "config.rt4vsc.pi.enabled && editorIsOpen"
+        },
+        {
+          "command": "rt4vsc.pi.debugInfo",
+          "when": "false"
+        },
+        {
+          "command": "rt4vsc.pdf.zoomOut",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+        },
+        {
+          "command": "rt4vsc.pdf.zoomIn",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+        },
+        {
+          "command": "rt4vsc.pdf.zoomReset",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+        },
+        {
+          "command": "rt4vsc.pdf.fitContent",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+        },
+        {
+          "command": "rt4vsc.pdf.fitWidth",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+        },
+        {
+          "command": "rt4vsc.pdf.fitPage",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+        },
+        {
+          "command": "rt4vsc.pdf.prevPage",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+        },
+        {
+          "command": "rt4vsc.pdf.nextPage",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+        },
+        {
+          "command": "rt4vsc.pdf.firstPage",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+        },
+        {
+          "command": "rt4vsc.pdf.lastPage",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+        },
+        {
+          "command": "rt4vsc.pdf.goToPage",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+        },
+        {
+          "command": "rt4vsc.pdf.find",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+        },
+        {
+          "command": "rt4vsc.pdf.findNext",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+        },
+        {
+          "command": "rt4vsc.pdf.findPrev",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+        },
+        {
+          "command": "rt4vsc.pdf.rotateCw",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+        },
+        {
+          "command": "rt4vsc.pdf.rotateCcw",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+        },
+        {
+          "command": "rt4vsc.pdf.reopenWith",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+        },
+        {
+          "command": "rt4vsc.pdf.state",
+          "when": "false"
+        },
+        {
+          "command": "rt4vsc.browser.openExternal",
+          "when": "config.rt4vsc.browser.enabled && activeEditor == 'workbench.editor.browser'"
+        },
+        {
+          "command": "rt4vsc.markdown.find",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.markdown.replace",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.markdown.findNext",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.markdown.findPrevious",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+        },
+        {
+          "command": "rt4vsc.zotero.setApiKey",
+          "when": "config.rt4vsc.zotero.enabled"
+        },
+        {
+          "command": "rt4vsc.zotero.clearApiKey",
+          "when": "config.rt4vsc.zotero.enabled"
+        },
+        {
+          "command": "rt4vsc.zotero.refresh",
+          "when": "config.rt4vsc.zotero.enabled"
+        },
+        {
+          "command": "rt4vsc.zotero.search",
+          "when": "config.rt4vsc.zotero.enabled"
+        },
+        {
+          "command": "rt4vsc.zotero.addByIdentifier",
+          "when": "config.rt4vsc.zotero.enabled"
+        },
+        {
+          "command": "rt4vsc.zotero.addPdf",
+          "when": "config.rt4vsc.zotero.enabled"
+        },
+        {
+          "command": "rt4vsc.zotero.open",
+          "when": "config.rt4vsc.zotero.enabled"
+        },
+        {
+          "command": "rt4vsc.zotero.copyBibtex",
+          "when": "config.rt4vsc.zotero.enabled"
+        },
+        {
+          "command": "rt4vsc.zotero.copyCitation",
+          "when": "config.rt4vsc.zotero.enabled"
+        },
+        {
+          "command": "rt4vsc.zotero.openInWeb",
+          "when": "config.rt4vsc.zotero.enabled"
+        },
+        {
+          "command": "rt4vsc.zotero.trash",
+          "when": "config.rt4vsc.zotero.enabled"
+        },
+        {
+          "command": "rt4vsc.xaml.newPage",
+          "when": "config.rt4vsc.xaml.enabled"
+        },
+        {
+          "command": "rt4vsc.xaml.newUserControl",
+          "when": "config.rt4vsc.xaml.enabled"
+        },
+        {
+          "command": "rt4vsc.xaml.newResourceDictionary",
+          "when": "config.rt4vsc.xaml.enabled"
+        },
+        {
+          "command": "rt4vsc.xaml.avalonia.newWindow",
+          "when": "config.rt4vsc.xaml.enabled"
+        },
+        {
+          "command": "rt4vsc.xaml.avalonia.newUserControl",
+          "when": "config.rt4vsc.xaml.enabled"
+        },
+        {
+          "command": "rt4vsc.xaml.avalonia.newResourceDictionary",
+          "when": "config.rt4vsc.xaml.enabled"
+        },
+        {
+          "command": "rt4vsc.xaml.avalonia.newStyles",
+          "when": "config.rt4vsc.xaml.enabled"
+        },
+        {
+          "command": "rt4vsc.xaml.switchCodeBehind",
+          "when": "config.rt4vsc.xaml.enabled"
+        },
+        {
+          "command": "rt4vsc.markdown.toggleMode",
+          "when": "config.rt4vsc.markdown.enabled"
+        },
+        {
+          "command": "rt4vsc.tmux.open",
+          "when": "config.rt4vsc.tmux.enabled"
+        },
+        {
+          "command": "rt4vsc.tmux.refresh",
+          "when": "config.rt4vsc.tmux.enabled"
+        },
+        {
+          "command": "rt4vsc.pi.focus",
+          "when": "config.rt4vsc.pi.enabled"
+        },
+        {
+          "command": "rt4vsc.pi.newChat",
+          "when": "config.rt4vsc.pi.enabled"
+        },
+        {
+          "command": "rt4vsc.pi.sessions",
+          "when": "config.rt4vsc.pi.enabled"
+        },
+        {
+          "command": "rt4vsc.pi.compact",
+          "when": "config.rt4vsc.pi.enabled"
+        },
+        {
+          "command": "rt4vsc.pi.rename",
+          "when": "config.rt4vsc.pi.enabled"
+        },
+        {
+          "command": "rt4vsc.pi.export",
+          "when": "config.rt4vsc.pi.enabled"
+        },
+        {
+          "command": "rt4vsc.pi.changes",
+          "when": "config.rt4vsc.pi.enabled"
+        },
+        {
+          "command": "rt4vsc.pi.copyLast",
+          "when": "config.rt4vsc.pi.enabled"
+        },
+        {
+          "command": "rt4vsc.pi.restart",
+          "when": "config.rt4vsc.pi.enabled"
+        },
+        {
+          "command": "rt4vsc.pi.showLog",
+          "when": "config.rt4vsc.pi.enabled"
+        },
+        {
+          "command": "rt4vsc.pi.addFile",
+          "when": "config.rt4vsc.pi.enabled"
+        },
+        {
+          "command": "rt4vsc.pdf.open",
+          "when": "config.rt4vsc.pdf.enabled"
+        },
+        {
+          "command": "rt4vsc.browser.newTab",
+          "when": "config.rt4vsc.browser.enabled"
+        },
+        {
+          "command": "rt4vsc.markdown.export",
+          "when": "config.rt4vsc.markdown.enabled"
+        },
+        {
+          "command": "rt4vsc.markdown.export.docx",
+          "when": "config.rt4vsc.markdown.enabled"
+        },
+        {
+          "command": "rt4vsc.markdown.export.odt",
+          "when": "config.rt4vsc.markdown.enabled"
+        },
+        {
+          "command": "rt4vsc.markdown.export.latex",
+          "when": "config.rt4vsc.markdown.enabled"
+        },
+        {
+          "command": "rt4vsc.markdown.export.pdf",
+          "when": "config.rt4vsc.markdown.enabled"
+        },
+        {
+          "command": "rt4vsc.markdown.wordCountDetails",
+          "when": "config.rt4vsc.markdown.enabled"
+        },
+        {
+          "command": "rt4vsc.markdown.toggleLineNumbers",
+          "when": "config.rt4vsc.markdown.enabled"
+        },
+        {
+          "command": "rt4vsc.markdown.fixAllSpelling",
+          "when": "config.rt4vsc.markdown.enabled"
+        },
+        {
+          "command": "rt4vsc.markdown.removeDoubleSpaces",
+          "when": "config.rt4vsc.markdown.enabled"
+        },
+        {
+          "command": "rt4vsc.markdown.toggleRibbon",
+          "when": "config.rt4vsc.markdown.enabled"
+        },
+        {
+          "command": "rt4vsc.markdown.useFolderForNotes",
+          "when": "config.rt4vsc.markdown.enabled"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "rt4vsc.xaml.newPage",
+          "when": "config.rt4vsc.xaml.enabled && explorerResourceIsFolder && rt4vsc.xaml.showUno != false",
+          "group": "unoXaml@1"
+        },
+        {
+          "command": "rt4vsc.xaml.newUserControl",
+          "when": "config.rt4vsc.xaml.enabled && explorerResourceIsFolder && rt4vsc.xaml.showUno != false",
+          "group": "unoXaml@2"
+        },
+        {
+          "command": "rt4vsc.xaml.newResourceDictionary",
+          "when": "config.rt4vsc.xaml.enabled && explorerResourceIsFolder && rt4vsc.xaml.showUno != false",
+          "group": "unoXaml@3"
+        },
+        {
+          "command": "rt4vsc.xaml.avalonia.newWindow",
+          "when": "config.rt4vsc.xaml.enabled && explorerResourceIsFolder && rt4vsc.xaml.showAvalonia",
+          "group": "unoXaml@4"
+        },
+        {
+          "command": "rt4vsc.xaml.avalonia.newUserControl",
+          "when": "config.rt4vsc.xaml.enabled && explorerResourceIsFolder && rt4vsc.xaml.showAvalonia",
+          "group": "unoXaml@5"
+        },
+        {
+          "command": "rt4vsc.xaml.avalonia.newResourceDictionary",
+          "when": "config.rt4vsc.xaml.enabled && explorerResourceIsFolder && rt4vsc.xaml.showAvalonia",
+          "group": "unoXaml@6"
+        },
+        {
+          "command": "rt4vsc.xaml.avalonia.newStyles",
+          "when": "config.rt4vsc.xaml.enabled && explorerResourceIsFolder && rt4vsc.xaml.showAvalonia",
+          "group": "unoXaml@7"
+        },
+        {
+          "command": "rt4vsc.markdown.openReader",
+          "when": "config.rt4vsc.markdown.enabled && resourceExtname == .md",
+          "group": "navigation@9"
+        },
+        {
+          "command": "rt4vsc.pi.addFile",
+          "when": "config.rt4vsc.pi.enabled && !explorerResourceIsFolder",
+          "group": "9_pi@1"
+        },
+        {
+          "command": "rt4vsc.pdf.open",
+          "when": "config.rt4vsc.pdf.enabled && resourceExtname == .pdf",
+          "group": "navigation@9"
+        },
+        {
+          "command": "rt4vsc.markdown.export",
+          "when": "config.rt4vsc.markdown.enabled && resourceExtname == .md",
+          "group": "7_modification@9"
+        },
+        {
+          "command": "rt4vsc.markdown.useFolderForNotes",
+          "when": "config.rt4vsc.markdown.enabled && explorerResourceIsFolder && resourceScheme == file",
+          "group": "7_rt4vsc"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "rt4vsc.xaml.switchCodeBehind",
+          "when": "config.rt4vsc.xaml.enabled && (resourceExtname == .xaml || resourceExtname == .axaml)",
+          "group": "navigation"
+        },
+        {
+          "command": "rt4vsc.markdown.toggleMode",
+          "when": "config.rt4vsc.markdown.enabled && resourceLangId == markdown && rt4vsc.markdown.inVault && !activeCustomEditorId",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rt4vsc.pdf.zoomOut",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rt4vsc.pdf.zoomIn",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'",
+          "group": "navigation@2"
+        },
+        {
+          "command": "rt4vsc.pdf.fitContent",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'",
+          "group": "navigation@3"
+        },
+        {
+          "command": "rt4vsc.pdf.fitPage",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'",
+          "group": "navigation@4"
+        },
+        {
+          "command": "rt4vsc.pdf.prevPage",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'",
+          "group": "navigation@5"
+        },
+        {
+          "command": "rt4vsc.pdf.nextPage",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'",
+          "group": "navigation@6"
+        },
+        {
+          "command": "rt4vsc.pdf.find",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'",
+          "group": "navigation@7"
+        },
+        {
+          "command": "rt4vsc.pdf.rotateCw",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'",
+          "group": "navigation@8"
+        },
+        {
+          "command": "rt4vsc.pdf.fitWidth",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'",
+          "group": "1_zoom@1"
+        },
+        {
+          "command": "rt4vsc.pdf.zoomReset",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'",
+          "group": "1_zoom@2"
+        },
+        {
+          "command": "rt4vsc.pdf.goToPage",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'",
+          "group": "2_nav@1"
+        },
+        {
+          "command": "rt4vsc.pdf.firstPage",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'",
+          "group": "2_nav@2"
+        },
+        {
+          "command": "rt4vsc.pdf.lastPage",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'",
+          "group": "2_nav@3"
+        },
+        {
+          "command": "rt4vsc.pdf.rotateCcw",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'",
+          "group": "3_rotate@1"
+        },
+        {
+          "command": "rt4vsc.pdf.reopenWith",
+          "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'",
+          "group": "4_open@1"
+        },
+        {
+          "command": "rt4vsc.browser.newTab",
+          "when": "config.rt4vsc.browser.enabled && activeEditor == 'workbench.editor.browser'",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rt4vsc.browser.openExternal",
+          "when": "config.rt4vsc.browser.enabled && activeEditor == 'workbench.editor.browser'",
+          "group": "navigation@2"
+        },
+        {
+          "command": "rt4vsc.markdown.export",
+          "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'",
+          "group": "z_export@1"
+        }
+      ],
+      "webview/context": [
+        {
+          "submenu": "rt4vsc.markdown.insertMenu",
+          "when": "config.rt4vsc.markdown.enabled && webviewId == 'rt4vsc.markdown.editor'",
+          "group": "0_obsidian@1"
+        },
+        {
+          "submenu": "rt4vsc.markdown.formatMenu",
+          "when": "config.rt4vsc.markdown.enabled && webviewId == 'rt4vsc.markdown.editor'",
+          "group": "0_obsidian@2"
+        },
+        {
+          "command": "rt4vsc.markdown.fixAllSpelling",
+          "when": "config.rt4vsc.markdown.enabled && webviewId == 'rt4vsc.markdown.editor'",
+          "group": "1_obsidian@1"
+        },
+        {
+          "command": "rt4vsc.markdown.removeDoubleSpaces",
+          "when": "config.rt4vsc.markdown.enabled && webviewId == 'rt4vsc.markdown.editor'",
+          "group": "1_obsidian@2"
+        }
+      ],
+      "rt4vsc.markdown.insertMenu": [
+        {
+          "command": "rt4vsc.markdown.insert.table",
+          "group": "1_block@0"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.task",
+          "group": "2_list@1"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.bullet",
+          "group": "2_list@2"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.numbered",
+          "group": "2_list@3"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.quote",
+          "group": "2_list@4"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.callout",
+          "group": "1_block@5"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.code",
+          "group": "1_block@6"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.math",
+          "group": "1_block@7"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.divider",
+          "group": "1_block@8"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.wikilink",
+          "group": "3_link@9"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.link",
+          "group": "3_link@10"
+        }
+      ],
+      "rt4vsc.markdown.formatMenu": [
+        {
+          "command": "rt4vsc.markdown.insert.bold",
+          "group": "1_format@0"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.italic",
+          "group": "1_format@1"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.strike",
+          "group": "1_format@2"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.highlight",
+          "group": "1_format@3"
+        },
+        {
+          "command": "rt4vsc.markdown.insert.inlineCode",
+          "group": "1_format@4"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "rt4vsc.pi.addSelection",
+          "group": "9_pi@1",
+          "when": "config.rt4vsc.pi.enabled"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "rt4vsc.pi.addFile",
+          "group": "9_pi@1",
+          "when": "config.rt4vsc.pi.enabled"
+        }
+      ]
+    },
+    "configuration": [
+      {
+        "title": "RT4VSC: Features",
+        "properties": {
+          "rt4vsc.markdown.enabled": {
+            "type": "boolean",
+            "default": true,
+            "order": 0,
+            "markdownDescription": "Markdown feature: the Markdown (RT4VSC) editor for notes, with export, spell checking and word counts. When off, notes open in VS Code's text editor. Takes effect after reloading the window."
+          },
+          "rt4vsc.zotero.enabled": {
+            "type": "boolean",
+            "default": true,
+            "order": 1,
+            "markdownDescription": "Zotero feature: your Zotero library in the sidebar. Takes effect after reloading the window."
+          },
+          "rt4vsc.pdf.enabled": {
+            "type": "boolean",
+            "default": true,
+            "order": 2,
+            "markdownDescription": "PDF feature: RT4VSC's PDF viewer. When off, Zotero papers open in whichever editor VS Code uses for PDFs. Takes effect after reloading the window."
+          },
+          "rt4vsc.xaml.enabled": {
+            "type": "boolean",
+            "default": true,
+            "order": 3,
+            "markdownDescription": "XAML feature: completion, errors, navigation, formatting and new-file commands for Uno Platform and Avalonia. When off, only syntax colouring stays. Explorer file nesting has its own setting, `explorer.fileNesting.enabled`. Takes effect after reloading the window."
+          },
+          "rt4vsc.tmux.enabled": {
+            "type": "boolean",
+            "default": true,
+            "order": 4,
+            "markdownDescription": "tmux feature: the number of running tmux sessions in the status bar (hidden when there are none). Takes effect after reloading the window."
+          },
+          "rt4vsc.pi.enabled": {
+            "type": "boolean",
+            "default": true,
+            "order": 5,
+            "markdownDescription": "Pi feature: the Pi coding agent's chat in the secondary sidebar. Takes effect after reloading the window."
+          },
+          "rt4vsc.browser.enabled": {
+            "type": "boolean",
+            "default": true,
+            "order": 6,
+            "markdownDescription": "Browser feature: open web links in VS Code's integrated browser. When off, they open in the system browser. Takes effect after reloading the window."
+          }
+        }
+      },
+      {
+        "title": "RT4VSC: Zotero",
+        "properties": {
+          "rt4vsc.zotero.groupId": {
+            "type": "string",
+            "default": "",
+            "description": "Browse a Zotero group library (numeric group ID) instead of your personal library. Leave empty for your personal library."
+          },
+          "rt4vsc.zotero.sort": {
+            "type": "string",
+            "enum": [
+              "dateAdded",
+              "dateModified",
+              "title",
+              "creator",
+              "date"
+            ],
+            "default": "dateAdded",
+            "description": "How items are sorted in the library view."
+          },
+          "rt4vsc.zotero.citationStyle": {
+            "type": "string",
+            "default": "apa",
+            "description": "CSL style ID used by \"Copy Citation\" (e.g. apa, ieee, chicago-author-date, nature)."
+          },
+          "rt4vsc.zotero.attachArxivPdf": {
+            "type": "boolean",
+            "default": true,
+            "description": "When adding an arXiv paper, download its PDF from arXiv and attach it automatically."
+          }
+        }
+      },
+      {
+        "title": "RT4VSC: XAML (Uno & Avalonia)",
+        "properties": {
+          "rt4vsc.xaml.format.attributesPerLineThreshold": {
+            "type": "number",
+            "default": 3,
+            "description": "When an element has more attributes than this, each goes on its own line."
+          },
+          "rt4vsc.xaml.format.orderAttributes": {
+            "type": "boolean",
+            "default": true,
+            "description": "Sort attributes into conventional XAML order when formatting."
+          },
+          "rt4vsc.xaml.trace.server": {
+            "type": "string",
+            "enum": [
+              "off",
+              "messages",
+              "verbose"
+            ],
+            "default": "off",
+            "description": "Log traffic to and from the XAML language server, for bug reports."
+          }
+        }
+      },
+      {
+        "title": "RT4VSC: Markdown",
+        "properties": {
+          "rt4vsc.markdown.openByDefault": {
+            "type": "boolean",
+            "default": true,
+            "description": "Open notes inside a vault (a folder containing .obsidian, as Obsidian creates) in Markdown (RT4VSC) instead of the plain text editor."
+          },
+          "rt4vsc.markdown.readableLineLength": {
+            "type": "boolean",
+            "default": true,
+            "description": "Limit notes to a readable line width (set by lineWidth)."
+          },
+          "rt4vsc.markdown.lineWidth": {
+            "type": "number",
+            "default": 700,
+            "minimum": 400,
+            "maximum": 3000,
+            "description": "Width of the page in pixels when readable line length is on. You can also drag the page's edges; double-click an edge to reset."
+          },
+          "rt4vsc.markdown.fontSize": {
+            "type": "number",
+            "default": 16,
+            "minimum": 8,
+            "maximum": 40,
+            "description": "Note font size in pixels."
+          },
+          "rt4vsc.markdown.spellcheck": {
+            "type": "string",
+            "enum": [
+              "en",
+              "en-GB",
+              "en-US",
+              "off"
+            ],
+            "enumDescriptions": [
+              "English, accepting British and American spellings (colour and color)",
+              "British English only",
+              "American English only",
+              "No spell checking"
+            ],
+            "default": "en",
+            "description": "Spell check notes. Right-click a misspelled word for suggestions."
+          },
+          "rt4vsc.markdown.spellcheckWords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [],
+            "description": "Words added with \"Add to dictionary\"."
+          },
+          "rt4vsc.markdown.export.pandocPath": {
+            "type": "string",
+            "default": "",
+            "description": "Pandoc to use for \"Export Note…\". Empty: `pandoc` from PATH or Homebrew.",
+            "scope": "machine"
+          },
+          "rt4vsc.markdown.export.pdfEngine": {
+            "type": "string",
+            "default": "",
+            "description": "PDF engine for PDF export (xelatex, lualatex, tectonic, pdflatex, typst). Empty: the first one installed.",
+            "scope": "machine-overridable"
+          },
+          "rt4vsc.markdown.export.pandocArgs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [],
+            "description": "Extra Pandoc arguments for every export, e.g. [\"--reference-doc=/path/to/template.docx\"] or [\"--toc\"].",
+            "scope": "machine-overridable"
+          },
+          "rt4vsc.markdown.wordCount": {
+            "type": "boolean",
+            "default": true,
+            "description": "Show the word count of the markdown note in the status bar: the whole note, the section the cursor is in (§), and the selection."
+          },
+          "rt4vsc.markdown.lineNumbers": {
+            "type": "boolean",
+            "default": false,
+            "description": "Show line numbers (of the markdown source) in the editor's margin."
+          },
+          "rt4vsc.markdown.autocorrect.enabled": {
+            "type": "boolean",
+            "default": true,
+            "description": "Fix common typos (teh → the, dont → don't) as you finish each word, as Word does. Backspace straight after puts your word back."
+          },
+          "rt4vsc.markdown.autocorrect.words": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": {},
+            "description": "Your own corrections, e.g. {\"kuberentes\": \"kubernetes\"}. Added to the built-in list."
+          },
+          "rt4vsc.markdown.autocorrect.doubleSpaces": {
+            "type": "boolean",
+            "default": true,
+            "description": "Don't let a second space be typed between words in prose. (Markdown's two-space line break then needs a backslash at the line end instead.)"
+          },
+          "rt4vsc.markdown.ribbon": {
+            "type": "boolean",
+            "default": true,
+            "description": "Show the formatting ribbon (paragraph style, bold, lists, insert, spelling, export) in the editor's header row."
+          }
+        }
+      },
+      {
+        "title": "RT4VSC: tmux",
+        "properties": {
+          "rt4vsc.tmux.refreshSeconds": {
+            "type": "number",
+            "default": 5,
+            "minimum": 2,
+            "description": "How often to check for sessions while the window is focused."
+          },
+          "rt4vsc.tmux.path": {
+            "type": "string",
+            "default": "tmux",
+            "description": "tmux executable.",
+            "scope": "machine"
+          }
+        }
+      },
+      {
+        "title": "RT4VSC: Pi",
+        "properties": {
+          "rt4vsc.pi.command": {
+            "type": "string",
+            "default": "pi",
+            "markdownDescription": "The `pi` executable (a full path if it isn't on PATH). Pi runs where VS Code's extensions run: on the remote machine over Remote-SSH.",
+            "scope": "machine"
+          },
+          "rt4vsc.pi.args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [],
+            "markdownDescription": "Extra arguments for `pi --mode rpc`, e.g. `[\"--model\", \"anthropic/claude-opus-5-5\"]` or `[\"--no-extensions\"]`.",
+            "scope": "machine-overridable"
+          },
+          "rt4vsc.pi.cwd": {
+            "type": "string",
+            "default": "",
+            "description": "Folder Pi works in. Empty: the first workspace folder.",
+            "scope": "machine-overridable"
+          },
+          "rt4vsc.pi.env": {
+            "type": "object",
+            "default": {},
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Extra environment variables for Pi.",
+            "scope": "machine-overridable"
+          },
+          "rt4vsc.pi.resumeLastSession": {
+            "type": "boolean",
+            "default": true,
+            "description": "When the chat opens, continue the most recent Pi session for this folder instead of starting a new one."
+          },
+          "rt4vsc.pi.notifyWhenDone": {
+            "type": "boolean",
+            "default": true,
+            "description": "Show a notification when a long Pi run (15s+) finishes while the chat is hidden or VS Code isn't focused."
+          },
+          "rt4vsc.pi.showExtensionNotifications": {
+            "type": "boolean",
+            "default": false,
+            "description": "Show Pi extensions' info notifications as VS Code notifications (warnings and errors always are). Off: they appear briefly under the chat box."
+          }
+        }
+      },
+      {
+        "title": "RT4VSC: PDF",
+        "properties": {
+          "rt4vsc.pdf.showReadingStatus": {
+            "type": "boolean",
+            "default": true,
+            "description": "Show the page and estimated reading time left in the status bar while a PDF is open in RT4VSC's viewer."
+          },
+          "rt4vsc.pdf.readingSpeed": {
+            "type": "number",
+            "default": 200,
+            "minimum": 50,
+            "maximum": 1000,
+            "markdownDescription": "Reading speed for the PDF reading-time estimate, in words a minute. The estimate counts the words up to the References heading."
+          }
+        }
+      },
+      {
+        "title": "RT4VSC: Browser",
+        "properties": {
+          "rt4vsc.browser.openLinks": {
+            "type": "string",
+            "enum": [
+              "beside",
+              "active",
+              "external"
+            ],
+            "enumDescriptions": [
+              "In VS Code's integrated browser, in the editor group beside the current one (later links reuse it).",
+              "In VS Code's integrated browser, in the current editor group.",
+              "In the system browser (Safari, Chrome, …)."
+            ],
+            "default": "beside",
+            "markdownDescription": "Where web links from markdown notes, the PDF viewer, Zotero and Pi chat open. Falls back to the system browser if this VS Code has no integrated browser."
+          }
+        }
+      }
+    ],
+    "languages": [
+      {
+        "id": "xaml",
+        "extensions": [
+          ".xaml",
+          ".axaml"
+        ],
+        "aliases": [
+          "XAML",
+          "AXAML"
+        ],
+        "configuration": "./resources/xaml/language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "xaml",
+        "scopeName": "source.xaml",
+        "path": "./resources/xaml/syntaxes/xaml.tmLanguage.json"
+      }
+    ],
+    "configurationDefaults": {
+      "explorer.fileNesting.enabled": true,
+      "explorer.fileNesting.patterns": {
+        "*.xaml": "${capture}.xaml.cs, ${capture}.xaml.cs.*, ${capture}.xaml.*.cs",
+        "*.axaml": "${capture}.axaml.cs, ${capture}.axaml.cs.*, ${capture}.axaml.*.cs"
+      }
+    },
+    "customEditors": [
+      {
+        "viewType": "rt4vsc.markdown.editor",
+        "displayName": "Markdown (RT4VSC)",
+        "selector": [
+          {
+            "filenamePattern": "*.md"
+          }
+        ],
+        "priority": "option"
+      },
+      {
+        "viewType": "rt4vsc.pdf.viewer",
+        "displayName": "PDF (RT4VSC)",
+        "selector": [
+          {
+            "filenamePattern": "*.pdf"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "rt4vsc.markdown.toggleMode",
+        "key": "ctrl+e",
+        "mac": "cmd+e",
+        "when": "config.rt4vsc.markdown.enabled && (activeCustomEditorId == 'rt4vsc.markdown.editor' || editorTextFocus && editorLangId == markdown && rt4vsc.markdown.inVault)"
+      },
+      {
+        "command": "rt4vsc.markdown.back",
+        "key": "ctrl+alt+left",
+        "mac": "cmd+alt+left",
+        "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+      },
+      {
+        "command": "rt4vsc.markdown.forward",
+        "key": "ctrl+alt+right",
+        "mac": "cmd+alt+right",
+        "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor'"
+      },
+      {
+        "command": "rt4vsc.pi.addSelection",
+        "key": "ctrl+alt+l",
+        "mac": "cmd+alt+l",
+        "when": "config.rt4vsc.pi.enabled && editorTextFocus"
+      },
+      {
+        "command": "rt4vsc.pdf.zoomIn",
+        "key": "ctrl+=",
+        "mac": "cmd+=",
+        "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+      },
+      {
+        "command": "rt4vsc.pdf.zoomIn",
+        "key": "ctrl+shift+=",
+        "mac": "cmd+shift+=",
+        "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+      },
+      {
+        "command": "rt4vsc.pdf.zoomIn",
+        "key": "ctrl+numpad_add",
+        "mac": "cmd+numpad_add",
+        "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+      },
+      {
+        "command": "rt4vsc.pdf.zoomOut",
+        "key": "ctrl+-",
+        "mac": "cmd+-",
+        "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+      },
+      {
+        "command": "rt4vsc.pdf.zoomOut",
+        "key": "ctrl+numpad_subtract",
+        "mac": "cmd+numpad_subtract",
+        "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+      },
+      {
+        "command": "rt4vsc.pdf.fitContent",
+        "key": "ctrl+0",
+        "mac": "cmd+0",
+        "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+      },
+      {
+        "command": "rt4vsc.pdf.find",
+        "key": "ctrl+f",
+        "mac": "cmd+f",
+        "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+      },
+      {
+        "command": "rt4vsc.pdf.findNext",
+        "key": "f3",
+        "mac": "cmd+g",
+        "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+      },
+      {
+        "command": "rt4vsc.pdf.findPrev",
+        "key": "shift+f3",
+        "mac": "cmd+shift+g",
+        "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+      },
+      {
+        "command": "rt4vsc.pdf.goToPage",
+        "key": "ctrl+g",
+        "mac": "ctrl+g",
+        "when": "config.rt4vsc.pdf.enabled && activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+      },
+      {
+        "command": "rt4vsc.browser.newTab",
+        "key": "ctrl+alt+shift+t",
+        "mac": "ctrl+cmd+t",
+        "when": "config.rt4vsc.browser.enabled"
+      },
+      {
+        "command": "rt4vsc.markdown.find",
+        "key": "ctrl+f",
+        "mac": "cmd+f",
+        "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor' && !terminalFocus && !sideBarFocus && !panelFocus && !auxiliaryBarFocus && !inputFocus"
+      },
+      {
+        "command": "rt4vsc.markdown.replace",
+        "key": "ctrl+h",
+        "mac": "cmd+alt+f",
+        "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor' && !terminalFocus && !sideBarFocus && !panelFocus && !auxiliaryBarFocus && !inputFocus"
+      },
+      {
+        "command": "rt4vsc.markdown.findNext",
+        "key": "f3",
+        "mac": "cmd+g",
+        "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor' && !terminalFocus && !sideBarFocus && !panelFocus && !auxiliaryBarFocus && !inputFocus"
+      },
+      {
+        "command": "rt4vsc.markdown.findPrevious",
+        "key": "shift+f3",
+        "mac": "cmd+shift+g",
+        "when": "config.rt4vsc.markdown.enabled && activeCustomEditorId == 'rt4vsc.markdown.editor' && !terminalFocus && !sideBarFocus && !panelFocus && !auxiliaryBarFocus && !inputFocus"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "rt4vsc.markdown.insertMenu",
+        "label": "Insert"
+      },
+      {
+        "id": "rt4vsc.markdown.formatMenu",
+        "label": "Format"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "rt4vsc.gettingStarted",
+        "title": "Get Started with RT4VSC",
+        "description": "Notes, papers, references and the web in one VS Code window.",
+        "steps": [
+          {
+            "id": "notes",
+            "title": "Write notes in Markdown (RT4VSC)",
+            "description": "Notes in a notes folder open formatted as you type, with spelling, word counts, find and replace, and export. An existing Obsidian vault works as it is.\n[Use a Folder for Notes](command:rt4vsc.markdown.useFolderForNotes)",
+            "media": {
+              "markdown": "media/walkthrough/notes.md"
+            },
+            "completionEvents": [
+              "onContext:activeCustomEditorId == 'rt4vsc.markdown.editor'"
+            ],
+            "when": "config.rt4vsc.markdown.enabled"
+          },
+          {
+            "id": "pdf",
+            "title": "Read papers in the PDF viewer",
+            "description": "PDFs open zoomed to the text, not the page, so margins don't waste the screen. It remembers your page and shows the reading time left.\n[Open a PDF](command:rt4vsc.pdf.open)",
+            "media": {
+              "markdown": "media/walkthrough/pdf.md"
+            },
+            "completionEvents": [
+              "onContext:activeCustomEditorId == 'rt4vsc.pdf.viewer'"
+            ],
+            "when": "config.rt4vsc.pdf.enabled"
+          },
+          {
+            "id": "zotero",
+            "title": "Connect Zotero",
+            "description": "Browse your Zotero library in the sidebar, add papers by DOI or arXiv ID, open their PDFs, and copy BibTeX or citations.\n[Connect Zotero](command:rt4vsc.zotero.setApiKey)",
+            "media": {
+              "markdown": "media/walkthrough/zotero.md"
+            },
+            "completionEvents": [
+              "onContext:rt4vsc.zotero.configured"
+            ],
+            "when": "config.rt4vsc.zotero.enabled"
+          },
+          {
+            "id": "browser",
+            "title": "Open links beside what you're reading",
+            "description": "Web links from notes, papers, Zotero and Pi open in VS Code's browser next to your work instead of in another app.\n[Open a Browser Tab](command:rt4vsc.browser.newTab)",
+            "media": {
+              "markdown": "media/walkthrough/browser.md"
+            },
+            "completionEvents": [
+              "onCommand:rt4vsc.browser.newTab"
+            ],
+            "when": "config.rt4vsc.browser.enabled"
+          },
+          {
+            "id": "setup",
+            "title": "Check the optional programs",
+            "description": "Export needs Pandoc (and a LaTeX engine for PDF), the status bar session count needs tmux, the chat needs Pi, and XAML support needs .NET. See what this machine has, and install what's missing.\n[Check Setup](command:rt4vsc.checkSetup)",
+            "media": {
+              "markdown": "media/walkthrough/setup.md"
+            },
+            "completionEvents": [
+              "onCommand:rt4vsc.checkSetup"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "build:server": "dotnet publish xaml-server/UnoLsp.Server/UnoLsp.Server.csproj -c Release -o dist/xaml-server",
+    "typecheck": "tsc -p . --noEmit && tsc -p webview/obsidian/tsconfig.json && tsc -p webview/pi/tsconfig.json && tsc -p webview/pdf/tsconfig.json",
+    "typecheck:private": "tsc -p private && tsc -p private/webview",
+    "test": "node scripts/test.mjs",
+    "test:grammar": "vscode-tmgrammar-snap -g resources/xaml/syntaxes/xaml.tmLanguage.json -s source.xaml \"test/xaml/grammar/*.xaml\"",
+    "test:server": "dotnet test xaml-server/UnoLsp.sln",
+    "test:integration": "node scripts/integration.mjs",
+    "test:live": "tsc -p . && node --test out/zotero/test/live.test.js",
+    "package": "npm run typecheck && npm run build && npm run build:server && node scripts/package.mjs",
+    "package:public": "npm run typecheck && npm run build -- --public && npm run build:server && node scripts/package.mjs --public"
+  },
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.1",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/lang-markdown": "^6.5.2",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/lang-yaml": "^6.1.3",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/legacy-modes": "^6.5.5",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.43.15",
+    "@lezer/common": "^1.5.6",
+    "@lezer/highlight": "^1.2.5",
+    "@lezer/markdown": "^1.8.1",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.11.0",
+    "@types/nspell": "^2.1.6",
+    "@types/vscode": "^1.106.0",
+    "@vscode/codicons": "^0.0.46-24",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "mocha": "^12.0.3",
+    "typescript": "^5.6.0",
+    "vscode-tmgrammar-test": "^0.1.3"
+  },
+  "capabilities": {
+    "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "The XAML language server only runs on local files."
+    },
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In Restricted Mode the Pi chat stays off because it can run code from the open folder, the XAML language server (which reads its project files) stays off too, and settings that change how programs are run are ignored when the workspace sets them.",
+      "restrictedConfigurations": [
+        "rt4vsc.pi.command",
+        "rt4vsc.tmux.path",
+        "rt4vsc.markdown.export.pandocPath",
+        "rt4vsc.pi.args",
+        "rt4vsc.pi.env",
+        "rt4vsc.pi.cwd",
+        "rt4vsc.markdown.export.pdfEngine",
+        "rt4vsc.markdown.export.pandocArgs"
+      ]
+    }
+  },
+  "dependencies": {
+    "dictionary-en": "^4.0.0",
+    "dictionary-en-gb": "^3.0.0",
+    "highlight.js": "^11.12.0",
+    "js-yaml": "^5.5.0",
+    "katex": "^0.19.1",
+    "markdown-it": "^15.0.3",
+    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-mark": "^4.0.0",
+    "mermaid": "^12.3.0",
+    "nspell": "^2.1.5",
+    "pdfjs-dist": "6.4.299",
+    "vscode-languageclient": "^9.0.1"
+  }
+}

@@ -1,0 +1,4 @@
+# Home
+See [[Other]].
+
+- [ ] task

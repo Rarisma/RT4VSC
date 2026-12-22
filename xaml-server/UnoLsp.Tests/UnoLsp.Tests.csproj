@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\UnoLsp.Server\UnoLsp.Server.csproj" />
+    <ProjectReference Include="..\UnoLsp.Parsing\UnoLsp.Parsing.csproj" />
+    <ProjectReference Include="..\UnoLsp.Metadata\UnoLsp.Metadata.csproj" />
+    <ProjectReference Include="..\UnoLsp.Features\UnoLsp.Features.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="fixtures/**" />
+    <Content Include="fixtures/**" CopyToOutputDirectory="PreserveNewest" />
+
+    <!-- test/xaml/grammar/*.xaml (repo root) isn't copied to the test output by default like
+         fixtures/** above is - it lives outside this project's own tree. Mirroring the
+         fixtures/miniproject pattern: pull the three grammar fixture files in under a Link so
+         they land at fixtures/grammar/*.xaml in the output directory, where
+         XamlFormatterTests' idempotency test (rule 9) reads them the same way
+         MiniprojectFixture reads fixtures/miniproject. -->
+    <Content Include="../../test/xaml/grammar/*.xaml">
+      <Link>fixtures/grammar/%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

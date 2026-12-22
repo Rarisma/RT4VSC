@@ -1,0 +1,8 @@
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="using:MyApp">
+  <local:MyControl Foo="1" />
+  <local:MyPanel local:Thing.Prop="x">
+    <TextBlock local:Thing.Prop="y" Text="Hi" />
+  </local:MyPanel>
+</Page>

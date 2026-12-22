@@ -1,0 +1,7 @@
+<Application xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Application.Resources>
+    <SolidColorBrush x:Key="AccentBrush" Color="Red" />
+    <x:Double x:Key="TitleSize">24</x:Double>
+  </Application.Resources>
+</Application>

@@ -1,0 +1,93 @@
+><Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+#^ source.xaml punctuation.definition.tag.xaml
+# ^^^^ source.xaml entity.name.tag.xaml
+#     ^ source.xaml
+#      ^^^^^ source.xaml keyword.other.xmlns.xaml
+#           ^ source.xaml punctuation.separator.key-value.xaml
+#            ^ source.xaml string.quoted.double.xaml
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.xaml string.quoted.double.xaml
+#                                                                      ^ source.xaml string.quoted.double.xaml
+>      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+#^^^^^^ source.xaml
+#      ^^^^^ source.xaml keyword.other.xmlns.xaml
+#           ^ source.xaml punctuation.separator.namespace.xaml
+#            ^^ source.xaml entity.name.tag.namespace.xaml
+#              ^ source.xaml punctuation.separator.key-value.xaml
+#               ^ source.xaml string.quoted.double.xaml
+#                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.xaml string.quoted.double.xaml
+#                                                                           ^ source.xaml string.quoted.double.xaml
+>      xmlns:android="http://uno.ui/android"
+#^^^^^^ source.xaml
+#      ^^^^^ source.xaml keyword.other.xmlns.xaml
+#           ^ source.xaml punctuation.separator.namespace.xaml
+#            ^^^^^^^ source.xaml entity.name.tag.namespace.xaml
+#                   ^ source.xaml punctuation.separator.key-value.xaml
+#                    ^ source.xaml string.quoted.double.xaml
+#                     ^^^^^^^^^^^^^^^^^^^^^ source.xaml string.quoted.double.xaml
+#                                          ^ source.xaml string.quoted.double.xaml
+>      xmlns:win="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+#^^^^^^ source.xaml
+#      ^^^^^ source.xaml keyword.other.xmlns.xaml
+#           ^ source.xaml punctuation.separator.namespace.xaml
+#            ^^^ source.xaml entity.name.tag.namespace.xaml
+#               ^ source.xaml punctuation.separator.key-value.xaml
+#                ^ source.xaml string.quoted.double.xaml
+#                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.xaml string.quoted.double.xaml
+#                                                                          ^ source.xaml string.quoted.double.xaml
+>      mc:Ignorable="android">
+#^^^^^^ source.xaml
+#      ^^ source.xaml keyword.other.directive.namespace.xaml
+#        ^ source.xaml punctuation.separator.namespace.xaml
+#         ^^^^^^^^^ source.xaml keyword.other.directive.xaml
+#                  ^ source.xaml punctuation.separator.key-value.xaml
+#                   ^ source.xaml string.quoted.double.xaml
+#                    ^^^^^^^ source.xaml string.quoted.double.xaml
+#                           ^ source.xaml string.quoted.double.xaml
+#                            ^ source.xaml punctuation.definition.tag.xaml
+>  <android:TextBlock Text="Android only" />
+#^^ source.xaml
+#  ^ source.xaml punctuation.definition.tag.xaml
+#   ^^^^^^^ source.xaml entity.name.tag.namespace.uno-conditional.xaml
+#          ^ source.xaml punctuation.separator.namespace.xaml
+#           ^^^^^^^^^ source.xaml entity.name.tag.xaml
+#                    ^ source.xaml
+#                     ^^^^ source.xaml entity.other.attribute-name.xaml
+#                         ^ source.xaml punctuation.separator.key-value.xaml
+#                          ^ source.xaml string.quoted.double.xaml
+#                           ^^^^^^^^^^^^ source.xaml string.quoted.double.xaml
+#                                       ^ source.xaml string.quoted.double.xaml
+#                                        ^ source.xaml
+#                                         ^^ source.xaml punctuation.definition.tag.xaml
+>  <win:TextBlock Text="Windows only" />
+#^^ source.xaml
+#  ^ source.xaml punctuation.definition.tag.xaml
+#   ^^^ source.xaml entity.name.tag.namespace.uno-conditional.xaml
+#      ^ source.xaml punctuation.separator.namespace.xaml
+#       ^^^^^^^^^ source.xaml entity.name.tag.xaml
+#                ^ source.xaml
+#                 ^^^^ source.xaml entity.other.attribute-name.xaml
+#                     ^ source.xaml punctuation.separator.key-value.xaml
+#                      ^ source.xaml string.quoted.double.xaml
+#                       ^^^^^^^^^^^^ source.xaml string.quoted.double.xaml
+#                                   ^ source.xaml string.quoted.double.xaml
+#                                    ^ source.xaml
+#                                     ^^ source.xaml punctuation.definition.tag.xaml
+>  <TextBlock android:Visibility="Collapsed" />
+#^^ source.xaml
+#  ^ source.xaml punctuation.definition.tag.xaml
+#   ^^^^^^^^^ source.xaml entity.name.tag.xaml
+#            ^ source.xaml
+#             ^^^^^^^ source.xaml entity.name.tag.namespace.uno-conditional.xaml
+#                    ^ source.xaml punctuation.separator.namespace.xaml
+#                     ^^^^^^^^^^ source.xaml entity.other.attribute-name.xaml
+#                               ^ source.xaml punctuation.separator.key-value.xaml
+#                                ^ source.xaml string.quoted.double.xaml
+#                                 ^^^^^^^^^ source.xaml string.quoted.double.xaml
+#                                          ^ source.xaml string.quoted.double.xaml
+#                                           ^ source.xaml
+#                                            ^^ source.xaml punctuation.definition.tag.xaml
+></Page>
+#^^ source.xaml punctuation.definition.tag.xaml
+#  ^^^^ source.xaml entity.name.tag.xaml
+#      ^ source.xaml punctuation.definition.tag.xaml
+>

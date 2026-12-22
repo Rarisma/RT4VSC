@@ -1,0 +1,89 @@
+><Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+#^ source.xaml punctuation.definition.tag.xaml
+# ^^^^ source.xaml entity.name.tag.xaml
+#     ^ source.xaml
+#      ^^^^^ source.xaml keyword.other.xmlns.xaml
+#           ^ source.xaml punctuation.separator.key-value.xaml
+#            ^ source.xaml string.quoted.double.xaml
+#             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.xaml string.quoted.double.xaml
+#                                                                      ^ source.xaml string.quoted.double.xaml
+>      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+#^^^^^^ source.xaml
+#      ^^^^^ source.xaml keyword.other.xmlns.xaml
+#           ^ source.xaml punctuation.separator.namespace.xaml
+#            ^ source.xaml entity.name.tag.namespace.xaml
+#             ^ source.xaml punctuation.separator.key-value.xaml
+#              ^ source.xaml string.quoted.double.xaml
+#               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.xaml string.quoted.double.xaml
+#                                                           ^ source.xaml string.quoted.double.xaml
+>      xmlns:local="using:MyApp">
+#^^^^^^ source.xaml
+#      ^^^^^ source.xaml keyword.other.xmlns.xaml
+#           ^ source.xaml punctuation.separator.namespace.xaml
+#            ^^^^^ source.xaml entity.name.tag.namespace.xaml
+#                 ^ source.xaml punctuation.separator.key-value.xaml
+#                  ^ source.xaml string.quoted.double.xaml
+#                   ^^^^^^^^^^^ source.xaml string.quoted.double.xaml
+#                              ^ source.xaml string.quoted.double.xaml
+#                               ^ source.xaml punctuation.definition.tag.xaml
+>  <local:MyControl Foo="1" />
+#^^ source.xaml
+#  ^ source.xaml punctuation.definition.tag.xaml
+#   ^^^^^ source.xaml entity.name.tag.namespace.xaml
+#        ^ source.xaml punctuation.separator.namespace.xaml
+#         ^^^^^^^^^ source.xaml entity.name.tag.xaml
+#                  ^ source.xaml
+#                   ^^^ source.xaml entity.other.attribute-name.xaml
+#                      ^ source.xaml punctuation.separator.key-value.xaml
+#                       ^ source.xaml string.quoted.double.xaml
+#                        ^ source.xaml string.quoted.double.xaml
+#                         ^ source.xaml string.quoted.double.xaml
+#                          ^ source.xaml
+#                           ^^ source.xaml punctuation.definition.tag.xaml
+>  <local:MyPanel local:Thing.Prop="x">
+#^^ source.xaml
+#  ^ source.xaml punctuation.definition.tag.xaml
+#   ^^^^^ source.xaml entity.name.tag.namespace.xaml
+#        ^ source.xaml punctuation.separator.namespace.xaml
+#         ^^^^^^^ source.xaml entity.name.tag.xaml
+#                ^ source.xaml
+#                 ^^^^^ source.xaml entity.name.tag.namespace.xaml
+#                      ^ source.xaml punctuation.separator.namespace.xaml
+#                       ^^^^^^^^^^ source.xaml entity.other.attribute-name.xaml
+#                                 ^ source.xaml punctuation.separator.key-value.xaml
+#                                  ^ source.xaml string.quoted.double.xaml
+#                                   ^ source.xaml string.quoted.double.xaml
+#                                    ^ source.xaml string.quoted.double.xaml
+#                                     ^ source.xaml punctuation.definition.tag.xaml
+>    <TextBlock local:Thing.Prop="y" Text="Hi" />
+#^^^^ source.xaml
+#    ^ source.xaml punctuation.definition.tag.xaml
+#     ^^^^^^^^^ source.xaml entity.name.tag.xaml
+#              ^ source.xaml
+#               ^^^^^ source.xaml entity.name.tag.namespace.xaml
+#                    ^ source.xaml punctuation.separator.namespace.xaml
+#                     ^^^^^^^^^^ source.xaml entity.other.attribute-name.xaml
+#                               ^ source.xaml punctuation.separator.key-value.xaml
+#                                ^ source.xaml string.quoted.double.xaml
+#                                 ^ source.xaml string.quoted.double.xaml
+#                                  ^ source.xaml string.quoted.double.xaml
+#                                   ^ source.xaml
+#                                    ^^^^ source.xaml entity.other.attribute-name.xaml
+#                                        ^ source.xaml punctuation.separator.key-value.xaml
+#                                         ^ source.xaml string.quoted.double.xaml
+#                                          ^^ source.xaml string.quoted.double.xaml
+#                                            ^ source.xaml string.quoted.double.xaml
+#                                             ^ source.xaml
+#                                              ^^ source.xaml punctuation.definition.tag.xaml
+>  </local:MyPanel>
+#^^ source.xaml
+#  ^^ source.xaml punctuation.definition.tag.xaml
+#    ^^^^^ source.xaml entity.name.tag.namespace.xaml
+#         ^ source.xaml punctuation.separator.namespace.xaml
+#          ^^^^^^^ source.xaml entity.name.tag.xaml
+#                 ^ source.xaml punctuation.definition.tag.xaml
+></Page>
+#^^ source.xaml punctuation.definition.tag.xaml
+#  ^^^^ source.xaml entity.name.tag.xaml
+#      ^ source.xaml punctuation.definition.tag.xaml
+>

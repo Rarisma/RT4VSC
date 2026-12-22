@@ -1,0 +1,13 @@
+**
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE
+!media/**
+!resources/**
+!dist/extension.js
+!dist/THIRD-PARTY-NOTICES.txt
+!dist/obsidian/**
+!dist/pdf/**
+!dist/pi/**
+!dist/xaml-server/**

@@ -1,0 +1,31 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>LatestMajor</RollForward>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+
+    <!-- VSIX size. The published server ships inside the extension, so every byte here is a byte
+         every user downloads.
+
+         SatelliteResourceLanguages: the OmniSharp/MediatR/Microsoft.Extensions dependency graph
+         carries localized resource assemblies for a dozen-plus cultures. This server writes its
+         only user-visible strings itself, in English, so the satellite directories are pure
+         weight - they were roughly half the published output.
+
+         UseAppHost: the client launches the server as `dotnet UnoLsp.Server.dll`, never as a
+         native executable, so the platform apphost that `dotnet publish` would otherwise emit is
+         a multi-megabyte file nothing ever runs. -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+
+  <!-- Release only, so `dotnet test` (which builds Debug) keeps its symbols and its readable
+       stack traces. A stripped Release build costs nothing that matters: an exception from the
+       shipped server is reported by type and message through ServerLog, not by line number. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+</Project>
