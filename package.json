@@ -2030,7 +2030,7 @@
     "markdown-it": "^15.2.0",
     "markdown-it-footnote": "^4.1.0",
     "markdown-it-mark": "^4.0.0",
-    "mermaid": "^12.3.0",
+    "mermaid": "^13.0.0",
     "nspell": "^2.1.5",
     "pdfjs-dist": "6.5.438",
     "vscode-languageclient": "^12.0.0"
